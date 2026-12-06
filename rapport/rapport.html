@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Projet Final MAT231 - Groupe 1 - Moteur de combat RPG</title>
+<style>
+  @page { size: A4; margin: 17mm 18mm 16mm 18mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "DejaVu Serif", "Times New Roman", serif; font-size: 10.4pt; line-height: 1.38; color: #111; margin: 0; }
+  .page { page-break-after: always; break-after: page; }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  h1 { font-size: 14pt; margin: 0 0 6pt; }
+  h2 { font-size: 12.2pt; margin: 11pt 0 4pt; border-bottom: 1px solid #999; padding-bottom: 2pt; }
+  h3 { font-size: 10.8pt; margin: 8pt 0 2pt; }
+  p { margin: 3pt 0 5pt; text-align: justify; }
+  ul { margin: 2pt 0 5pt 0; padding-left: 16pt; }
+  li { margin: 1pt 0; }
+  code, .mono { font-family: "DejaVu Sans Mono", monospace; font-size: 8.9pt; }
+  pre { font-family: "DejaVu Sans Mono", monospace; font-size: 8.3pt; line-height: 1.3; background: #f4f4f4; border: 1px solid #ccc; padding: 5pt 7pt; margin: 4pt 0 6pt; white-space: pre; }
+  table { border-collapse: collapse; width: 100%; margin: 4pt 0 6pt; font-size: 9.6pt; }
+  th, td { border: 1px solid #888; padding: 2.5pt 5pt; vertical-align: top; text-align: left; }
+  th { background: #e8eef7; }
+  .auteur { font-style: italic; color: #333; font-weight: normal; }
+  /* page de garde */
+  .garde { text-align: center; padding-top: 6mm; }
+  .garde .inst { font-size: 12pt; line-height: 1.5; font-weight: bold; }
+  .garde .cours { font-size: 12pt; margin-top: 12mm; }
+  .garde .titre { font-size: 22pt; font-weight: bold; margin: 24mm 0 4mm; }
+  .garde .sous { font-size: 13pt; font-style: italic; margin-bottom: 22mm; }
+  .garde table { width: 72%; margin: 0 auto; font-size: 11pt; }
+  .garde td, .garde th { padding: 5pt 8pt; }
+  .garde .bas { margin-top: 22mm; font-size: 11pt; line-height: 1.6; }
+  @page paysage { size: A4 landscape; margin: 10mm; }
+  .diag { page: paysage; }
+  .diag img { display: block; max-width: 100%; max-height: 172mm; margin: 4pt auto 0; border: 1px solid #ccc; }
+</style>
+</head>
+<body>
+
+<!-- ===================== PAGE 1 : PAGE DE GARDE ===================== -->
+<div class="page garde">
+  <div class="inst">UNIVERSITÉ GALATASARAY<br>Département de Mathématiques</div>
+  <div class="cours">MAT231 – Algorithmes et Programmation Avancée I<br>Année universitaire 2026–2027</div>
+  <div class="titre">Moteur de combat RPG<br>au tour par tour</div>
+  <div class="sous">Projet final – Groupe 1</div>
+  <table>
+    <tr><th>Membre du groupe</th><th>Numéro</th><th>Classe(s) réalisée(s)</th></tr>
+    <tr><td>Prénom NOM 1</td><td>.........</td><td>Personnage</td></tr>
+    <tr><td>Prénom NOM 2</td><td>.........</td><td>Guerrier</td></tr>
+    <tr><td>Prénom NOM 3</td><td>.........</td><td>Mage</td></tr>
+    <tr><td>Prénom NOM 4</td><td>.........</td><td>Monstre</td></tr>
+    <tr><td>Prénom NOM 5</td><td>.........</td><td>Gobelin, Dragon</td></tr>
+    <tr><td>Prénom NOM 6</td><td>.........</td><td>Objet</td></tr>
+    <tr><td>Prénom NOM 7</td><td>.........</td><td>Combat</td></tr>
+  </table>
+  <div class="bas">Enseignante : Dr. Öğr. Üyesi Esra Çakır<br>Décembre 2026</div>
+</div>
+
+<!-- ===================== PAGE 2 ===================== -->
+<div class="page">
+  <h2 style="margin-top:0">1. Présentation du système</h2>
+  <p>Notre projet est un <b>moteur de combat de jeu de rôle (RPG)</b> inspiré des règles de
+  <i>Donjons &amp; Dragons</i>. Une équipe de héros affronte une équipe de monstres. Le combat se
+  déroule au tour par tour et chaque action dépend d'un lancer de dés.</p>
+  <p>L'objectif est de concevoir un système <b>modulaire et extensible</b> en programmation orientée
+  objet. Les personnages, les monstres, les objets et les règles du combat sont des objets
+  indépendants qui interagissent entre eux. Pour ajouter un nouveau type de héros ou de monstre,
+  il suffit d'écrire une nouvelle sous-classe, sans modifier la classe <code>Combat</code>.</p>
+
+  <h3>Règles du jeu utilisées</h3>
+  <ul>
+    <li><b>PV (Points de Vie)</b> : la santé d'un combattant. À 0 PV, il est hors combat.</li>
+    <li><b>CA (Classe d'Armure)</b> : la défense. Pour toucher, l'attaquant lance un <b>d20</b>
+    (dé à 20 faces), ajoute son bonus d'attaque, et doit obtenir un résultat ≥ CA de la cible.</li>
+    <li><b>Dégâts</b> : si l'attaque touche, on lance un dé de dégâts (d4, d6, d10…) et on retire
+    le résultat aux PV de la cible.</li>
+    <li><b>Initiative</b> : au début du combat, chaque combattant lance d20 + bonus d'initiative.
+    Le plus grand résultat joue en premier ; cet ordre est conservé pendant tout le combat.</li>
+    <li><b>Capacités spéciales</b> : le Guerrier accumule de la <i>rage</i>, le Mage utilise du
+    <i>mana</i>, et le Dragon crache du feu sur tous les héros tous les trois tours.</li>
+    <li><b>Objets</b> : une arme augmente l'attaque, une armure augmente la CA et une potion rend des PV.</li>
+  </ul>
+
+  <h2>2. Vue d'ensemble et déroulement d'un combat</h2>
+  <p>Le programme tient dans un seul fichier, <code>combat_rpg.py</code>, et n'utilise que le module
+  standard <code>random</code>. La fonction utilitaire <code>lancer_de(faces)</code> simule un dé et
+  renvoie un entier entre 1 et <code>faces</code>. Un combat se déroule ainsi :</p>
+  <ol style="margin:2pt 0 5pt; padding-left:16pt">
+    <li><b>Préparation</b> : on crée les héros (<code>Guerrier</code>, <code>Mage</code>), on les
+    équipe d'objets avec l'opérateur <code>+</code> et on crée les monstres (<code>Gobelin</code>,
+    <code>Dragon</code>).</li>
+    <li><b>Début</b> : l'objet <code>Combat</code> fait rugir chaque monstre, lance l'initiative
+    de chaque combattant et trie la liste <code>ordre</code>.</li>
+    <li><b>Tours</b> : à chaque tour, chaque combattant vivant appelle sa méthode
+    <code>jouer_tour()</code>. Un héros boit une potion si ses PV sont bas, utilise sa capacité
+    spéciale si elle est prête, ou fait une attaque normale. Un monstre attaque un héros au hasard.</li>
+    <li><b>Fin</b> : le combat s'arrête quand une équipe est entièrement vaincue (ou au bout de
+    30 tours). Le programme affiche alors <i>Victoire</i>, <i>Défaite</i> ou <i>Match nul</i>.</li>
+  </ol>
+
+  <h3>Exécution</h3>
+  <p>Dans un terminal, depuis le dossier du projet : <code>python3 combat_rpg.py</code> (sous
+  Windows : <code>python combat_rpg.py</code>). Python 3.6 ou une version plus récente suffit.
+  Comme les dés sont aléatoires, chaque exécution donne un combat différent. Pour rejouer
+  exactement le même combat, il suffit de décommenter la ligne <code>random.seed(42)</code> du
+  programme principal.</p>
+</div>
+
+<!-- ===================== PAGE 3 ===================== -->
+<div class="page">
+  <h2 style="margin-top:0">3. Description des classes</h2>
+  <p>Le système comporte 8 classes, soit au moins une par membre du groupe. Chaque classe possède
+  au moins deux attributs et au moins deux méthodes en plus des méthodes spéciales.</p>
+
+  <h3>3.1 Personnage <span class="auteur">— réalisée par Prénom NOM 1</span></h3>
+  <p>Classe mère <b>abstraite</b> des héros. Elle définit les attributs communs : <code>nom</code>,
+  <code>pv</code>, <code>pv_max</code>, <code>ca</code>, <code>bonus_initiative</code>,
+  <code>bonus_attaque</code>, <code>inventaire</code> (liste d'objets) et <code>initiative</code>.
+  Méthodes : <code>est_vivant()</code>, <code>subir_degats()</code>, <code>soigner()</code>,
+  <code>ramasser()</code>, <code>trouver_potion()</code>, <code>attaquer()</code> (attaque de base
+  1d4) et <code>jouer_tour()</code>, qui décide de l'action du tour. La méthode
+  <code>capacite_speciale()</code> lève <code>NotImplementedError</code> : chaque sous-classe est
+  donc <b>obligée</b> de la redéfinir. Méthodes spéciales : <code>__add__</code>
+  (<code>heros + objet</code>), <code>__lt__</code> (comparaison d'initiative) et
+  <code>__str__</code>.</p>
+
+  <h3>3.2 Guerrier <span class="auteur">— réalisée par Prénom NOM 2</span></h3>
+  <p>Hérite de <code>Personnage</code> : 34 PV, CA 15. Attributs propres : <code>force</code> et
+  <code>rage</code>. Il redéfinit <code>attaquer()</code> (coup d'épée : d20 + force pour toucher,
+  1d10 + force de dégâts), et sa rage augmente de 1 à chaque attaque. Quand la rage atteint 3,
+  <code>peut_utiliser_capacite()</code> renvoie <code>True</code> et
+  <code>capacite_speciale()</code> déclenche un <b>Coup Puissant</b> qui touche toujours et inflige
+  des dégâts doublés.</p>
+
+  <h3>3.3 Mage <span class="auteur">— réalisée par Prénom NOM 3</span></h3>
+  <p>Hérite de <code>Personnage</code> : 22 PV, CA 12, mais rapide (+3 en initiative). Attributs
+  propres : <code>mana</code> et <code>puissance_magique</code>. Son <code>attaquer()</code> est un
+  coup de bâton (1d6) qui lui rend 2 points de mana. Avec au moins 5 points de mana, il lance une
+  <b>Boule de Feu</b> (2d6 + puissance magique) qui ignore l'armure. Il redéfinit aussi
+  <code>__str__()</code> pour afficher son mana.</p>
+
+  <h3>3.4 Monstre <span class="auteur">— réalisée par Prénom NOM 4</span></h3>
+  <p>Classe mère des ennemis, <b>indépendante</b> de <code>Personnage</code>. Attributs :
+  <code>nom</code>, <code>pv</code>, <code>pv_max</code>, <code>ca</code>,
+  <code>bonus_initiative</code>, <code>bonus_attaque</code>, <code>de_degats</code> (nombre de faces
+  du dé de dégâts) et <code>initiative</code>. Méthodes : <code>est_vivant()</code>,
+  <code>subir_degats()</code>, <code>rugir()</code>, <code>attaquer()</code> et
+  <code>jouer_tour()</code>, qui choisit un héros vivant au hasard avec <code>random.choice</code>.
+  Elle redéfinit aussi <code>__lt__</code> et <code>__str__</code>.</p>
+
+  <h3>3.5 Gobelin et Dragon <span class="auteur">— réalisées par Prénom NOM 5</span></h3>
+  <p><b>Gobelin</b> (12 PV, rapide) hérite de <code>Monstre</code> et ajoute <code>ruse</code> et
+  <code>arme</code>. Son <code>attaquer()</code> redéfini fait une <b>attaque sournoise</b>
+  (+3 dégâts) si la cible a moins de la moitié de ses PV. Sa méthode <code>rugir()</code> est
+  également redéfinie.<br>
+  <b>Dragon</b> (60 PV, CA 15) est le boss. Il ajoute <code>compteur_souffle</code> et
+  <code>degats_souffle</code>, ainsi qu'une nouvelle méthode <code>souffle_de_feu()</code> qui
+  frappe <b>tous</b> les héros. Il redéfinit <code>jouer_tour()</code> : tous les 3 tours il
+  crache du feu ; les autres tours, il appelle <code>super().jouer_tour()</code> pour attaquer
+  normalement.</p>
+
+  <h3>3.6 Objet <span class="auteur">— réalisée par Prénom NOM 6</span></h3>
+  <p>Représente un équipement. Attributs : <code>nom</code>, <code>type_objet</code>
+  (<code>"arme"</code>, <code>"armure"</code> ou <code>"potion"</code>) et <code>valeur</code>.
+  Méthodes : <code>utiliser(porteur)</code>, qui applique l'effet sur un personnage (bonus
+  d'attaque, bonus de CA ou soin), et <code>decrire()</code>, qui renvoie un texte explicatif.
+  <code>__add__</code> permet de mélanger deux potions : <code>potion1 + potion2</code> donne une
+  <i>Grande potion</i> dont la valeur est la somme des deux.</p>
+
+  <h3>3.7 Combat <span class="auteur">— réalisée par Prénom NOM 7</span></h3>
+  <p>Chef d'orchestre du système. Attributs : <code>heros</code>, <code>monstres</code>,
+  <code>numero_tour</code>, <code>ordre</code> et <code>tour_max</code>. Méthodes :
+  <code>lancer_initiative()</code>, <code>trier_par_initiative()</code> (tri à bulles),
+  <code>equipe_vivante()</code>, <code>est_termine()</code>, <code>jouer_un_tour()</code>,
+  <code>afficher_etat()</code> et <code>demarrer()</code>. Cette classe ne connaît pas le type
+  exact des combattants : elle appelle seulement <code>jouer_tour()</code> sur chacun.</p>
+</div>
+
+<!-- ===================== PAGE 4 ===================== -->
+<div class="page">
+  <h2 style="margin-top:0">4. Concepts de la programmation orientée objet</h2>
+  <table>
+    <tr><th style="width:21%">Concept</th><th>Utilisation dans notre projet</th></tr>
+    <tr><td><b>Héritage</b></td>
+        <td><code>Guerrier</code> et <code>Mage</code> héritent de <code>Personnage</code> ;
+        <code>Gobelin</code> et <code>Dragon</code> héritent de <code>Monstre</code>. Les
+        sous-classes appellent le constructeur parent avec <code>super().__init__(...)</code>.</td></tr>
+    <tr><td><b>Redéfinition</b> (overriding)</td>
+        <td><code>attaquer()</code>, <code>peut_utiliser_capacite()</code> et
+        <code>capacite_speciale()</code> sont redéfinies dans Guerrier et Mage ;
+        <code>attaquer()</code> et <code>rugir()</code> dans Gobelin ; <code>jouer_tour()</code> et
+        <code>rugir()</code> dans Dragon ; <code>__str__()</code> dans Mage.</td></tr>
+    <tr><td><b>Surcharge d'opérateurs</b></td>
+        <td><code>Personnage.__add__</code> : <code>arthur + epee</code> équipe l'objet ;
+        <code>Objet.__add__</code> : <code>potion1 + potion2</code> crée une grande potion ;
+        <code>__lt__</code> : <code>a &lt; b</code> compare l'initiative (utilisé dans le tri) ;
+        <code>__str__</code> : affichage avec <code>print()</code>.</td></tr>
+    <tr><td><b>Polymorphisme</b></td>
+        <td>Dans <code>Combat.jouer_un_tour()</code>, la même ligne
+        <code>savasci.jouer_tour(...)</code> exécute un code différent selon que l'objet est un
+        Guerrier, un Mage, un Gobelin ou un Dragon. De même, <code>m.rugir()</code> produit un cri
+        différent pour chaque monstre.</td></tr>
+  </table>
+  <p>Exemple de polymorphisme (extrait de la classe <code>Combat</code>) :</p>
+<pre>for savasci in self.ordre:
+    if savasci.est_vivant() and not self.est_termine():
+        savasci.jouer_tour(self.heros, self.monstres)
+        # Guerrier, Mage, Gobelin ou Dragon : chacun réagit à sa manière</pre>
+  <p>Exemple de surcharge d'opérateurs (programme principal) :</p>
+<pre>arthur = arthur + epee                 # Personnage.__add__ : s'équipe de l'épée
+grande_potion = potion1 + potion2      # Objet.__add__ : 8 + 8 = 16 PV</pre>
+
+  <h2>5. Exemple d'exécution</h2>
+  <p>Début d'un combat (avec <code>random.seed(42)</code>) :</p>
+<pre>=========== LE COMBAT COMMENCE ===========
+   Gobelin Grincheux ricane : 'Hé hé hé... de l'or !'
+   Dragon Rouge rugit : 'ROOOAAARRR ! Qui ose entrer dans ma grotte ?'
+=== Jets d'initiative ===
+   Ordre de jeu : Gobelin Grincheux, Gobelin Voleur, Dragon Rouge, Arthur, Merlin
+------------- TOUR 1 -------------
+   Gobelin Grincheux rate sa dague (jet 7)
+   Gobelin Voleur plante sa dague dans Arthur (jet 22)
+      -&gt; Arthur perd 4 PV (30/34)
+   Dragon Rouge rate Arthur (jet 6 vs CA 17)
+   Arthur manque son coup d'épée (jet 8)
+   *** Merlin lance une BOULE DE FEU sur Gobelin Grincheux !
+      -&gt; Gobelin Grincheux perd 8 PV (4/12)
+   Etat :
+     Arthur [PV 30/34 | CA 17]
+     Merlin [PV 22/22 | CA 12] mana 5
+     ...</pre>
+  <p>Le programme affiche l'état des deux équipes à la fin de chaque tour, puis le résultat
+  final. Sur 1000 combats simulés, les héros gagnent environ 80 % du temps : le combat reste
+  équilibré et son issue n'est pas connue d'avance.</p>
+</div>
+
+<!-- ===================== PAGE 5 ===================== -->
+<div class="page">
+  <h2 style="margin-top:0">6. Analyse de complexité : <code style="font-size:11pt">Combat.trier_par_initiative()</code></h2>
+<pre>def trier_par_initiative(self):
+    n = len(self.ordre)
+    for i in range(n - 1):
+        for j in range(n - 1 - i):
+            if self.ordre[j] &lt; self.ordre[j + 1]:
+                gecici = self.ordre[j]
+                self.ordre[j] = self.ordre[j + 1]
+                self.ordre[j + 1] = gecici</pre>
+  <p>Cette méthode trie la liste des combattants par initiative décroissante à l'aide d'un
+  <b>tri à bulles</b>. Soit <i>n</i> le nombre de combattants.</p>
+  <ul>
+    <li><code>n = len(self.ordre)</code> : opération en temps constant, O(1).</li>
+    <li>La boucle externe s'exécute <i>n − 1</i> fois.</li>
+    <li>Pour chaque <i>i</i>, la boucle interne s'exécute <i>n − 1 − i</i> fois.</li>
+    <li>Le corps de la boucle interne (une comparaison <code>&lt;</code> qui appelle
+    <code>__lt__</code>, puis au plus trois affectations) est en O(1).</li>
+  </ul>
+  <p>Nombre total de comparaisons :</p>
+  <p style="text-align:center">(n − 1) + (n − 2) + … + 2 + 1 = n(n − 1) / 2 = n²/2 − n/2</p>
+  <p>On garde le terme dominant et on supprime les constantes : <b>T(n) = O(n²)</b>.</p>
+  <ul>
+    <li><b>Pire cas</b> (liste en ordre croissant) : n(n − 1)/2 comparaisons et autant d'échanges, donc O(n²).</li>
+    <li><b>Meilleur cas</b> (liste déjà triée) : aucun échange, mais toujours n(n − 1)/2
+    comparaisons, donc O(n²), car notre version ne s'arrête pas plus tôt.</li>
+    <li><b>Mémoire</b> : une seule variable temporaire, donc O(1). Le tri se fait sur place.</li>
+  </ul>
+  <p>Dans notre démonstration, n = 5 (2 héros et 3 monstres), soit seulement 10 comparaisons.
+  Pour de grandes listes, la fonction <code>sorted()</code> de Python (Timsort, O(n log n)) serait
+  plus efficace. Nous avons choisi le tri à bulles pour montrer l'algorithme pas à pas.</p>
+
+  <h2>7. Fonctionnalités ajoutées</h2>
+  <ul>
+    <li><b>Capacités spéciales</b> : la rage du Guerrier, le mana du Mage et le compteur
+    de souffle du Dragon ajoutent de la stratégie au combat.</li>
+    <li><b>Petite intelligence artificielle</b> : un héros boit automatiquement une potion de son
+    inventaire quand ses PV passent sous un tiers de son maximum.</li>
+    <li><b>Attaque de zone</b> : le souffle de feu du Dragon touche tous les héros en même temps.</li>
+    <li><b>Fusion d'objets</b> : deux potions peuvent être combinées avec l'opérateur
+    <code>+</code> ; une erreur (<code>ValueError</code>) est levée si l'on essaie de mélanger
+    autre chose que des potions.</li>
+    <li><b>Sécurité</b> : une limite de 30 tours empêche une boucle infinie ;
+    <code>random.seed()</code> permet de reproduire un combat pendant la présentation.</li>
+    <li><b>Commentaires</b> : chaque ligne du fichier <code>.py</code> est expliquée en turc, et
+    l'auteur de chaque classe est indiqué.</li>
+  </ul>
+
+  <h2>8. Conclusion</h2>
+  <p>Ce projet nous a permis de mettre en pratique les notions de classe, d'objet, d'héritage, de
+  redéfinition, de surcharge d'opérateurs et de polymorphisme dans un système cohérent. Grâce à
+  cette architecture, on peut facilement étendre le jeu : ajouter un <i>Voleur</i> ou un
+  <i>Squelette</i> demande seulement d'écrire une nouvelle sous-classe qui redéfinit
+  <code>attaquer()</code>, sans modifier la classe <code>Combat</code>.</p>
+</div>
+
+<!-- ===================== PAGE 6 : DIAGRAMME ===================== -->
+<div class="page diag">
+  <h2 style="margin-top:0">Annexe : diagramme de classes (UML)</h2>
+  <img src="../diagramme_de_classes.png" alt="Diagramme de classes">
+</div>
+
+</body>
+</html>
