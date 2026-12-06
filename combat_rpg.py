@@ -14,7 +14,7 @@
 #     Kişi 2 : Furkan Gürkan    ->  Guerrier     (Personnage'dan miras)
 #     Kişi 3 : Ali Eren Yazıcı  ->  Mage         (Personnage'dan miras)
 #     Kişi 4 : Ahmet Ata Pişkin ->  Monstre      (düşman ana sınıfı)
-#     Kişi 5 : ................  ->  Gobelin      (Monstre'dan miras)
+#     Kişi 5 : Seza Faruk Özbay ->  Gobelin      (Monstre'dan miras)
 #     Kişi 6 : Ata Can Yılmaz   ->  Objet        (silah / zırh / iksir)
 #     Kişi 7 : Bilge Kaan Yazıcı ->  Dragon (Monstre'dan miras) ve Combat
 #                                     (+ lancer_de fonksiyonu)
@@ -408,7 +408,7 @@ class Monstre:
 
 
 # =====================================================================
-#  SINIF 5 : Gobelin  —  Yazan: Kişi 5
+#  SINIF 5 : Gobelin  —  Yazan: Kişi 5 (Seza Faruk Özbay)
 #  Monstre'dan miras alır. Zayıf ama sinsi: hedefin canı azsa
 #  "attaque sournoise" (sinsi saldırı) ile ekstra hasar verir.
 # =====================================================================
