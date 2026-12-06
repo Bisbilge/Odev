@@ -15,7 +15,7 @@
 #     Guerrier .............. Furkan Gürkan
 #     Mage .................. Ali Eren Yazıcı
 #     Monstre ............... Ahmet Ata Pişkin
-#     Gobelin ............... Seza Faruk Özbay
+#     Gobelin ............... Seza Faruk Özbey
 #     Objet ................. Ata Can Yılmaz
 #     Dragon, Combat ........ Bilge Kaan Yazıcı
 # ---------------------------------------------------------------------
@@ -268,7 +268,7 @@ class Monstre:
 
 
 # =====================================================================
-#  SINIF 5 : Gobelin - Yazan: Seza Faruk Özbay
+#  SINIF 5 : Gobelin - Yazan: Seza Faruk Özbey
 #  Monstre'dan miras alır. Canı yarıdan az olan hedefe sinsi saldırı yapar.
 # =====================================================================
 class Gobelin(Monstre):

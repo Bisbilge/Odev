@@ -23,6 +23,6 @@ Sunumda aynı savaşı göstermek için `combat_rpg.py` içindeki `# random.seed
 | Guerrier | Furkan Gürkan |
 | Mage | Ali Eren Yazıcı |
 | Monstre | Ahmet Ata Pişkin |
-| Gobelin | Seza Faruk Özbay |
+| Gobelin | Seza Faruk Özbey |
 | Objet | Ata Can Yılmaz |
 | Dragon, Combat | Bilge Kaan Yazıcı |
