@@ -15,7 +15,7 @@
 #     Kişi 3 : Ali Eren Yazıcı  ->  Mage         (Personnage'dan miras)
 #     Kişi 4 : ................  ->  Monstre      (düşman ana sınıfı)
 #     Kişi 5 : Bilge Kaan Yazıcı ->  Gobelin ve Dragon (Monstre'dan miras)
-#     Kişi 6 : ................  ->  Objet        (silah / zırh / iksir)
+#     Kişi 6 : Ata Can Yılmaz   ->  Objet        (silah / zırh / iksir)
 #     Kişi 7 : ................  ->  Combat       (+ lancer_de fonksiyonu)
 # ---------------------------------------------------------------------
 #  İSTENEN OOP ÖZELLİKLERİ NEREDE?
@@ -506,7 +506,7 @@ class Dragon(Monstre):
 
 
 # =====================================================================
-#  SINIF 6 : Objet (Eşya: silah / zırh / iksir)  —  Yazan: Kişi 6
+#  SINIF 6 : Objet (Eşya: silah / zırh / iksir)  —  Yazan: Kişi 6 (Ata Can Yılmaz)
 #  Karakterin saldırı, savunma veya can değeri üzerinde etki yapar.
 # =====================================================================
 class Objet:
