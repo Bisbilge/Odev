@@ -11,8 +11,8 @@
   .page:last-child { page-break-after: auto; break-after: auto; }
   h1 { font-size: 14pt; margin: 0 0 6pt; }
   h2 { font-size: 12.2pt; margin: 11pt 0 4pt; border-bottom: 1px solid #999; padding-bottom: 2pt; }
-  h3 { font-size: 10.8pt; margin: 8pt 0 2pt; }
-  p { margin: 3pt 0 5pt; text-align: justify; }
+  h3 { font-size: 10.8pt; margin: 6pt 0 1pt; }
+  p { margin: 2pt 0 4pt; text-align: justify; }
   ul { margin: 2pt 0 5pt 0; padding-left: 16pt; }
   li { margin: 1pt 0; }
   code, .mono { font-family: "DejaVu Sans Mono", monospace; font-size: 8.9pt; }
@@ -48,10 +48,10 @@
     <tr><td>Ekin DÖLCEK</td><td>.........</td><td>Personnage</td></tr>
     <tr><td>Furkan GÜRKAN</td><td>.........</td><td>Guerrier</td></tr>
     <tr><td>Ali Eren YAZICI</td><td>.........</td><td>Mage</td></tr>
-    <tr><td>Prénom NOM 4</td><td>.........</td><td>Monstre</td></tr>
-    <tr><td>Bilge Kaan YAZICI</td><td>.........</td><td>Gobelin, Dragon</td></tr>
+    <tr><td>Ahmet Ata PİŞKİN</td><td>.........</td><td>Monstre</td></tr>
+    <tr><td>Prénom NOM 5</td><td>.........</td><td>Gobelin</td></tr>
     <tr><td>Ata Can YILMAZ</td><td>.........</td><td>Objet</td></tr>
-    <tr><td>Prénom NOM 7</td><td>.........</td><td>Combat</td></tr>
+    <tr><td>Bilge Kaan YAZICI</td><td>.........</td><td>Dragon, Combat</td></tr>
   </table>
   <div class="bas">Enseignante : Dr. Öğr. Üyesi Esra Çakır<br>Décembre 2026</div>
 </div>
@@ -139,7 +139,7 @@
   <b>Boule de Feu</b> (2d6 + puissance magique) qui ignore l'armure. Il redéfinit aussi
   <code>__str__()</code> pour afficher son mana.</p>
 
-  <h3>3.4 Monstre <span class="auteur">— réalisée par Prénom NOM 4</span></h3>
+  <h3>3.4 Monstre <span class="auteur">— réalisée par Ahmet Ata PİŞKİN</span></h3>
   <p>Classe mère des ennemis, <b>indépendante</b> de <code>Personnage</code>. Attributs :
   <code>nom</code>, <code>pv</code>, <code>pv_max</code>, <code>ca</code>,
   <code>bonus_initiative</code>, <code>bonus_attaque</code>, <code>de_degats</code> (nombre de faces
@@ -148,18 +148,19 @@
   <code>jouer_tour()</code>, qui choisit un héros vivant au hasard avec <code>random.choice</code>.
   Elle redéfinit aussi <code>__lt__</code> et <code>__str__</code>.</p>
 
-  <h3>3.5 Gobelin et Dragon <span class="auteur">— réalisées par Bilge Kaan YAZICI</span></h3>
+  <h3>3.5 Gobelin <span class="auteur">— réalisée par Prénom NOM 5</span></h3>
   <p><b>Gobelin</b> (12 PV, rapide) hérite de <code>Monstre</code> et ajoute <code>ruse</code> et
   <code>arme</code>. Son <code>attaquer()</code> redéfini fait une <b>attaque sournoise</b>
   (+3 dégâts) si la cible a moins de la moitié de ses PV. Sa méthode <code>rugir()</code> est
-  également redéfinie.<br>
-  <b>Dragon</b> (60 PV, CA 15) est le boss. Il ajoute <code>compteur_souffle</code> et
+  également redéfinie.</p>
+  <h3>3.6 Dragon <span class="auteur">— réalisée par Bilge Kaan YAZICI</span></h3>
+  <p><b>Dragon</b> (60 PV, CA 15) est le boss. Il ajoute <code>compteur_souffle</code> et
   <code>degats_souffle</code>, ainsi qu'une nouvelle méthode <code>souffle_de_feu()</code> qui
   frappe <b>tous</b> les héros. Il redéfinit <code>jouer_tour()</code> : tous les 3 tours il
   crache du feu ; les autres tours, il appelle <code>super().jouer_tour()</code> pour attaquer
   normalement.</p>
 
-  <h3>3.6 Objet <span class="auteur">— réalisée par Ata Can YILMAZ</span></h3>
+  <h3>3.7 Objet <span class="auteur">— réalisée par Ata Can YILMAZ</span></h3>
   <p>Représente un équipement. Attributs : <code>nom</code>, <code>type_objet</code>
   (<code>"arme"</code>, <code>"armure"</code> ou <code>"potion"</code>) et <code>valeur</code>.
   Méthodes : <code>utiliser(porteur)</code>, qui applique l'effet sur un personnage (bonus
@@ -167,7 +168,7 @@
   <code>__add__</code> permet de mélanger deux potions : <code>potion1 + potion2</code> donne une
   <i>Grande potion</i> dont la valeur est la somme des deux.</p>
 
-  <h3>3.7 Combat <span class="auteur">— réalisée par Prénom NOM 7</span></h3>
+  <h3>3.8 Combat <span class="auteur">— réalisée par Bilge Kaan YAZICI</span></h3>
   <p>Chef d'orchestre du système. Attributs : <code>heros</code>, <code>monstres</code>,
   <code>numero_tour</code>, <code>ordre</code> et <code>tour_max</code>. Méthodes :
   <code>lancer_initiative()</code>, <code>trier_par_initiative()</code> (tri à bulles),

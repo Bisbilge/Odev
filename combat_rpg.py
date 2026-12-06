@@ -13,10 +13,11 @@
 #     Kişi 1 : Ekin Dölcek      ->  Personnage   (oyuncu ana sınıfı)
 #     Kişi 2 : Furkan Gürkan    ->  Guerrier     (Personnage'dan miras)
 #     Kişi 3 : Ali Eren Yazıcı  ->  Mage         (Personnage'dan miras)
-#     Kişi 4 : ................  ->  Monstre      (düşman ana sınıfı)
-#     Kişi 5 : Bilge Kaan Yazıcı ->  Gobelin ve Dragon (Monstre'dan miras)
+#     Kişi 4 : Ahmet Ata Pişkin ->  Monstre      (düşman ana sınıfı)
+#     Kişi 5 : ................  ->  Gobelin      (Monstre'dan miras)
 #     Kişi 6 : Ata Can Yılmaz   ->  Objet        (silah / zırh / iksir)
-#     Kişi 7 : ................  ->  Combat       (+ lancer_de fonksiyonu)
+#     Kişi 7 : Bilge Kaan Yazıcı ->  Dragon (Monstre'dan miras) ve Combat
+#                                     (+ lancer_de fonksiyonu)
 # ---------------------------------------------------------------------
 #  İSTENEN OOP ÖZELLİKLERİ NEREDE?
 #     Kalıtım (inheritance)        : Guerrier, Mage -> Personnage
@@ -37,7 +38,7 @@ import random
 
 
 # =====================================================================
-#  ORTAK YARDIMCI FONKSİYON  —  Yazan: Kişi 7
+#  ORTAK YARDIMCI FONKSİYON  —  Yazan: Kişi 7 (Bilge Kaan Yazıcı)
 # =====================================================================
 def lancer_de(faces):
     # "lancer_de" = zar at. faces = zarın yüz sayısı (6, 20 gibi).
@@ -315,7 +316,7 @@ class Mage(Personnage):
 
 
 # =====================================================================
-#  SINIF 4 : Monstre (Düşman ana sınıfı)  —  Yazan: Kişi 4
+#  SINIF 4 : Monstre (Düşman ana sınıfı)  —  Yazan: Kişi 4 (Ahmet Ata Pişkin)
 #  Oyunculardan ayrı bir ana sınıftır. Gobelin ve Dragon bundan türer.
 # =====================================================================
 class Monstre:
@@ -407,7 +408,7 @@ class Monstre:
 
 
 # =====================================================================
-#  SINIF 5a : Gobelin  —  Yazan: Kişi 5 (Bilge Kaan Yazıcı)
+#  SINIF 5 : Gobelin  —  Yazan: Kişi 5
 #  Monstre'dan miras alır. Zayıf ama sinsi: hedefin canı azsa
 #  "attaque sournoise" (sinsi saldırı) ile ekstra hasar verir.
 # =====================================================================
@@ -456,7 +457,7 @@ class Gobelin(Monstre):
 
 
 # =====================================================================
-#  SINIF 5b : Dragon  —  Yazan: Kişi 5 (Bilge Kaan Yazıcı)
+#  SINIF 6 : Dragon  —  Yazan: Kişi 7 (Bilge Kaan Yazıcı)
 #  Monstre'dan miras alır. Çok güçlü; her 3 turda bir
 #  "souffle de feu" (ateş nefesi) ile TÜM kahramanlara vurur.
 # =====================================================================
@@ -506,7 +507,7 @@ class Dragon(Monstre):
 
 
 # =====================================================================
-#  SINIF 6 : Objet (Eşya: silah / zırh / iksir)  —  Yazan: Kişi 6 (Ata Can Yılmaz)
+#  SINIF 7 : Objet (Eşya: silah / zırh / iksir)  —  Yazan: Kişi 6 (Ata Can Yılmaz)
 #  Karakterin saldırı, savunma veya can değeri üzerinde etki yapar.
 # =====================================================================
 class Objet:
@@ -571,7 +572,7 @@ class Objet:
 
 
 # =====================================================================
-#  SINIF 7 : Combat (Savaş yöneticisi)  —  Yazan: Kişi 7
+#  SINIF 8 : Combat (Savaş yöneticisi)  —  Yazan: Kişi 7 (Bilge Kaan Yazıcı)
 #  İnisiyatif zarlarını atar, sırayı belirler, turları sırayla
 #  işletir ve savaşın bitip bitmediğini kontrol eder.
 # =====================================================================
