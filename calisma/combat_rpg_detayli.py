@@ -714,7 +714,7 @@ class Combat:
 if __name__ == "__main__":
     # Bu blok sadece dosya doğrudan çalıştırılınca çalışır (import edilince değil).
 
-    # random.seed(42)
+    # random.seed(82)
     # Bu satırın başındaki # işaretini silerseniz her seferinde aynı savaş olur
     # (sunumda aynı sonucu göstermek için faydalı).
 

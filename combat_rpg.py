@@ -7,7 +7,7 @@
 #     python3 combat_rpg.py          (Windows: python combat_rpg.py)
 #     Python 3.6+ yeterlidir, ek kütüphane gerekmez (sadece random).
 #     Zarlar rastgele olduğu için her çalıştırmada farklı bir savaş olur.
-#     Aynı savaşı tekrar görmek için ana programdaki random.seed(42)
+#     Aynı savaşı tekrar görmek için ana programdaki random.seed(82)
 #     satırının başındaki # işaretini kaldırın.
 # ---------------------------------------------------------------------
 #  SINIFLAR VE YAZARLARI:
@@ -461,7 +461,7 @@ class Combat:
 # =====================================================================
 if __name__ == "__main__":
 
-    # random.seed(42)    # her seferinde aynı savaş için # işaretini kaldırın
+    # random.seed(82)    # her seferinde aynı savaş için # işaretini kaldırın
 
     # Kahramanlar
     arthur = Guerrier("Arthur")

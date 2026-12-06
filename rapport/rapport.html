@@ -102,7 +102,7 @@
   <p>Dans un terminal, depuis le dossier du projet : <code>python3 combat_rpg.py</code> (sous
   Windows : <code>python combat_rpg.py</code>). Python 3.6 ou une version plus récente suffit.
   Comme les dés sont aléatoires, chaque exécution donne un combat différent. Pour rejouer
-  exactement le même combat, il suffit de décommenter la ligne <code>random.seed(42)</code> du
+  exactement le même combat, il suffit de décommenter la ligne <code>random.seed(82)</code> du
   programme principal.</p>
 </div>
 
@@ -212,24 +212,23 @@
 grande_potion = potion1 + potion2      # Objet.__add__ : 8 + 8 = 16 PV</pre>
 
   <h2>5. Exemple d'exécution</h2>
-  <p>Début d'un combat (avec <code>random.seed(42)</code>) :</p>
+  <p>Début d'un combat (avec <code>random.seed(82)</code>) :</p>
 <pre>=========== LE COMBAT COMMENCE ===========
    Gobelin Grincheux ricane : 'Hé hé hé... de l'or !'
    Dragon Rouge rugit : 'ROOOAAARRR ! Qui ose entrer dans ma grotte ?'
 === Jets d'initiative ===
-   Ordre de jeu : Gobelin Grincheux, Gobelin Voleur, Dragon Rouge, Arthur, Merlin
+   Ordre de jeu : Merlin, Gobelin Grincheux, Gobelin Voleur, Arthur, Dragon Rouge
 ------------- TOUR 1 -------------
-   Gobelin Grincheux rate sa dague (jet 7)
-   Gobelin Voleur plante sa dague dans Arthur (jet 22)
-      -&gt; Arthur perd 4 PV (30/34)
-   Dragon Rouge rate Arthur (jet 6 vs CA 17)
-   Arthur manque son coup d'épée (jet 8)
    *** Merlin lance une BOULE DE FEU sur Gobelin Grincheux !
-      -&gt; Gobelin Grincheux perd 8 PV (4/12)
-   Etat :
-     Arthur [PV 30/34 | CA 17]
-     Merlin [PV 22/22 | CA 12] mana 5
-     ...</pre>
+      -&gt; Gobelin Grincheux perd 12 PV (0/12)
+      xx Gobelin Grincheux est vaincu !
+   Gobelin Voleur rate sa dague (jet 9)
+   Arthur manque son coup d'épée (jet 7)
+   Dragon Rouge attaque Merlin (jet 21 vs CA 12)
+      -&gt; Merlin perd 10 PV (12/22)
+   ...
+=========== FIN DU COMBAT ===========
+VICTOIRE des héros en 9 tours !</pre>
   <p>Le programme affiche l'état des deux équipes à la fin de chaque tour, puis le résultat
   final. Sur 1000 combats simulés, les héros gagnent environ 80 % du temps : le combat reste
   équilibré et son issue n'est pas connue d'avance.</p>

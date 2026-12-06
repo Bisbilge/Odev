@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Sunum Çalışma Dosyası - Grup 1 - Moteur de combat RPG</title>
+<style>
+  @page { size: A4; margin: 15mm 16mm 15mm 16mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 10.2pt; line-height: 1.45; color: #111; margin: 0; }
+  h1 { font-size: 17pt; margin: 0 0 4pt; }
+  h2 { font-size: 13pt; margin: 16pt 0 5pt; padding: 4pt 7pt; background: #1f3b63; color: #fff; border-radius: 3pt; }
+  h3 { font-size: 11pt; margin: 10pt 0 3pt; color: #1f3b63; }
+  p { margin: 3pt 0 6pt; }
+  ul, ol { margin: 2pt 0 6pt; padding-left: 17pt; }
+  li { margin: 1.5pt 0; }
+  code { font-family: "DejaVu Sans Mono", monospace; font-size: 9pt; background: #f1f1f1; padding: 0 2pt; border-radius: 2pt; }
+  pre { font-family: "DejaVu Sans Mono", monospace; font-size: 8.4pt; line-height: 1.3; background: #f4f4f4; border: 1px solid #ccc; padding: 5pt 7pt; margin: 4pt 0 7pt; white-space: pre-wrap; }
+  table { border-collapse: collapse; width: 100%; margin: 4pt 0 8pt; font-size: 9.5pt; }
+  th, td { border: 1px solid #999; padding: 3pt 6pt; vertical-align: top; text-align: left; }
+  th { background: #e8eef7; }
+  .meta { background: #eef3fa; border-left: 4pt solid #1f3b63; padding: 5pt 8pt; margin: 4pt 0 8pt; font-size: 9.6pt; }
+  .konusma { border: 1px solid #b9c7dc; border-radius: 4pt; padding: 6pt 10pt; margin: 5pt 0 8pt; background: #fbfcfe; }
+  .konusma p { margin: 3pt 0 5pt; }
+  .konusma .ekran { color: #8a4b00; font-style: italic; font-size: 9.4pt; }
+  .soru { margin: 3pt 0 6pt; }
+  .soru b { color: #1f3b63; }
+  .kisi { page-break-before: always; break-before: page; }
+  .not { color: #555; font-size: 9.2pt; }
+  .kapak { text-align: center; padding-top: 10mm; }
+</style>
+</head>
+<body>
+
+<div class="kapak">
+  <h1>Sunum Çalışma Dosyası</h1>
+  <p style="font-size:12pt">MAT231 Final Projesi – Grup 1 – <b>Moteur de combat RPG</b></p>
+  <p class="not">Bu dosya sadece grup içi hazırlık içindir, teslim edilmez.</p>
+</div>
+
+<h2>0. Genel plan ve hazırlık</h2>
+
+<h3>Sunum sırası (toplam 35 dakika, kişi başı 5 dakika)</h3>
+<table>
+  <tr><th>Sıra</th><th>Kişi</th><th>Konu</th><th>Süre</th><th>Koddaki satırlar*</th></tr>
+  <tr><td>1</td><td>Bilge Kaan Yazıcı</td><td>Genel tanıtım + programı ilk kez çalıştırma</td><td>~1,5 dk</td><td>1–28 (başlık)</td></tr>
+  <tr><td>2</td><td>Ekin Dölcek</td><td>Personnage</td><td>5 dk</td><td>45–137</td></tr>
+  <tr><td>3</td><td>Furkan Gürkan</td><td>Guerrier</td><td>5 dk</td><td>144–172</td></tr>
+  <tr><td>4</td><td>Ali Eren Yazıcı</td><td>Mage</td><td>5 dk</td><td>178–209</td></tr>
+  <tr><td>5</td><td>Ahmet Ata Pişkin</td><td>Monstre</td><td>5 dk</td><td>216–268</td></tr>
+  <tr><td>6</td><td>Seza Faruk Özbay</td><td>Gobelin</td><td>5 dk</td><td>274–298</td></tr>
+  <tr><td>7</td><td>Ata Can Yılmaz</td><td>Objet</td><td>5 dk</td><td>338–374</td></tr>
+  <tr><td>8</td><td>Bilge Kaan Yazıcı</td><td>Dragon + Combat + Big O + kapanış</td><td>~3,5 dk</td><td>305–331, 380–460</td></tr>
+</table>
+<p class="not">* Satır numaraları teslim edilen <code>combat_rpg.py</code> dosyasına göredir.
+Ayrıntılı sürümde (<code>calisma/combat_rpg_detayli.py</code>) satırlar farklıdır; sunumda teslim sürümünü açın.</p>
+<p>Sıra koddaki sırayı izliyor: önce kahraman tarafı (ana sınıf → alt sınıflar), sonra canavar tarafı,
+sonra eşyalar, en sonda hepsini birleştiren <code>Combat</code>. Böylece her kişi bir öncekinin anlattığının
+üzerine konuşur.</p>
+
+<h3>Sunumdan önce yapılacaklar (kontrol listesi)</h3>
+<ul>
+  <li><b>Seed'i açın:</b> Sunum bilgisayarında <code>combat_rpg.py</code> dosyasının 464. satırındaki
+  <code># random.seed(82)</code> satırının başındaki <code>#</code> işaretini silin. Böylece savaş her
+  seferinde <b>aynı</b> olur ve bu dosyada anlatılan olaylar ekranda birebir görünür.
+  (Teslim edilen dosyaya dokunmanıza gerek yok, sadece sunum bilgisayarında açın.)</li>
+  <li>Programı önceden bir kez çalıştırın: <code>python3 combat_rpg.py</code>
+  (Windows'ta <code>python combat_rpg.py</code> veya <code>py combat_rpg.py</code>).</li>
+  <li>Kod editöründe (VS Code, IDLE vb.) <b>satır numaraları açık</b> olsun ve yazı büyüklüğünü artırın
+  (projektörde küçük yazı okunmaz). Terminalin yazısını da büyütün.</li>
+  <li>Ekranda iki pencere hazır olsun: <b>kod dosyası</b> ve <b>terminal (program çıktısı)</b>.
+  Rapor PDF'i de açık olsun; sınıf diyagramı 6. sayfada.</li>
+  <li>HDMI kablosu / adaptör kontrolü. Şarj aleti yanınızda olsun.</li>
+  <li>Herkes kendi bölümünü <b>en az iki kez kronometreyle</b> prova etsin. 5 dakika kısa: metni ezberlemeyin,
+  ana fikirleri bilin.</li>
+  <li>Konuşurken ekranda hangi satırı anlattığınızı fareyle gösterin; "34. satırda…" gibi numara söylemek
+  hocanın takip etmesini kolaylaştırır.</li>
+</ul>
+
+<h3>Seed 82 ile savaşta ne oluyor? (herkes bilsin)</h3>
+<pre>Hazırlık : Arthur kılıç (+2 saldırı) ve kalkan (+2 CA → CA 17) kuşanır.
+           İki iksir birleşip "Grande potion" (16 PV) olur, Merlin alır. Arthur'da 10 PV'lik iksir var.
+Sıra     : Merlin (19), Gobelin Grincheux (19), Gobelin Voleur (12), Arthur (6), Dragon (6)
+Tur 1    : Merlin BOULE DE FEU → Gobelin Grincheux ölür (12 hasar). Dragon Merlin'e vurur (10).
+Tur 2    : Merlin ikinci ateş topu → Gobelin Voleur 5 PV'ye düşer. Merlin'in manası biter (0).
+Tur 3    : Gobelin Voleur, canı azalmış Merlin'e ATTAQUE SOURNOISE yapar.
+           Arthur Gobelin Voleur'ü öldürür. Dragon SOUFFLE DE FEU → Merlin ölür.
+Tur 4    : Arthur'un öfkesi 3 oldu → COUP PUISSANT, Dragon'a 18 hasar.
+Tur 6    : Dragon ikinci kez ateş püskürtür, Arthur 10 PV'ye düşer.
+Tur 7    : Arthur'un canı 1/3'ün altında → iksir içer (10 → 20 PV).
+Tur 9    : Arthur yine COUP PUISSANT → Dragon ölür. VICTOIRE des héros en 9 tours !</pre>
+
+<!-- ================================================================== -->
+<h2>1. Genel tanıtım — Bilge Kaan Yazıcı (~1,5 dakika)</h2>
+<div class="meta"><b>Ekranda:</b> Önce kod dosyasının başı (1–28. satırlar), sonra terminal.
+Bu bölümün sonunda programı çalıştırın ve çıktıyı ekranda bırakın; herkes kendi bölümünde bu çıktıya dönecek.</div>
+<div class="konusma">
+<p>Merhabalar hocam, merhaba arkadaşlar. Biz Grup 1'iz. Projemizin adı "Moteur de combat RPG", yani sıra tabanlı bir
+rol yapma oyunu savaş motoru. Dungeons &amp; Dragons oyunundan esinlendik: bir kahraman takımı, bir canavar takımıyla
+savaşıyor.</p>
+<p>Oyunun mantığı zar atmaya dayanıyor. Bir karakter saldırırken 20 yüzlü bir zar atıyor, buna d20 diyoruz. Zarın
+sonucu hedefin zırh değerine, yani CA'sına eşit ya da büyükse saldırı isabet ediyor ve ayrıca bir hasar zarı atılıyor.
+Her savaşçının bir can puanı var, buna PV diyoruz. PV sıfıra inince o savaşçı oyundan düşüyor. Savaşın başında herkes
+bir de inisiyatif zarı atıyor; zarı yüksek gelen önce oynuyor.</p>
+<p>Programımız tek bir Python dosyasından oluşuyor ve içinde 8 sınıf var. İki aile var: kahramanlar tarafında ana sınıf
+<code>Personnage</code>, ondan türeyen <code>Guerrier</code> ve <code>Mage</code>. Canavarlar tarafında ana sınıf
+<code>Monstre</code>, ondan türeyen <code>Gobelin</code> ve <code>Dragon</code>. Bunlara ek olarak silah, zırh ve
+iksirleri temsil eden <code>Objet</code> sınıfı ve savaşı yöneten <code>Combat</code> sınıfı var.</p>
+<p>Yönergede istenen dört özelliğin hepsini kullandık: kalıtım, üzerine yazma yani overriding, operatör aşırı yükleme ve
+çok biçimlilik. Arkadaşlarım her birini kendi sınıfında gösterecek.</p>
+<p class="ekran">[Terminalde <code>python3 combat_rpg.py</code> çalıştır.]</p>
+<p>Şimdi programı bir kez çalıştırıyorum. Gördüğünüz gibi önce hazırlık yapılıyor, karakterler eşyalarını kuşanıyor;
+sonra canavarlar kükrüyor, inisiyatif zarları atılıyor ve savaş tur tur ilerliyor. Bu savaşta kahramanlar 9 turda
+kazanıyor. Şimdi sınıflarımızı tek tek anlatacağız. İlk olarak Ekin, kahramanların ana sınıfı olan Personnage'ı
+anlatacak.</p>
+</div>
+
+<!-- ================================================================== -->
+<div class="kisi"></div>
+<h2>2. Personnage — Ekin Dölcek (5 dakika)</h2>
+<div class="meta"><b>Ekranda:</b> <code>combat_rpg.py</code> 45–137. satırlar. Sırayla:
+<code>__init__</code> (47) → <code>est_vivant</code>, <code>subir_degats</code>, <code>soigner</code> (57–75) →
+<code>ramasser</code>, <code>trouver_potion</code> (77–87) → <code>attaquer</code> (89) →
+<code>capacite_speciale</code> (104) → <code>jouer_tour</code> (108) → <code>__add__</code>, <code>__lt__</code>,
+<code>__str__</code> (124–136).</div>
+<div class="konusma">
+<p>Ben <code>Personnage</code> sınıfını yazdım. Bu sınıf tüm oyuncu karakterlerinin ana sınıfı; Furkan'ın
+<code>Guerrier</code>'i ve Ali Eren'in <code>Mage</code>'ı bu sınıftan miras alıyor. Yani bütün kahramanlarda ortak
+olan şeyleri burada bir kere yazdık, alt sınıflar tekrar yazmak zorunda kalmıyor.</p>
+<p class="ekran">[47. satır, __init__]</p>
+<p>Yapıcı metotta karakterin niteliklerini tanımlıyorum: adı (<code>nom</code>), can puanı (<code>pv</code>), maksimum
+canı (<code>pv_max</code>), zırh değeri (<code>ca</code>), inisiyatif bonusu, saldırı bonusu, bir envanter listesi ve
+savaşta hesaplanacak inisiyatif skoru. Saldırı bonusu başta sıfır, karakter silah kuşanınca artıyor. Envanter de başta
+boş bir liste, içine <code>Objet</code> nesneleri koyuyoruz.</p>
+<p class="ekran">[57–75. satırlar]</p>
+<p><code>est_vivant</code> metodu canı sıfırdan büyükse True döndürüyor. <code>subir_degats</code> hasar alma metodu:
+canı azaltıyor ama sıfırın altına düşürmüyor, karakter ölürse ekrana "tombe au combat" yazıyor. <code>soigner</code> ise
+iyileştirme metodu; canı artırıyor ama maksimum canı geçmesine izin vermiyor.</p>
+<p class="ekran">[77–87. satırlar]</p>
+<p><code>ramasser</code> bir eşyayı envantere ekliyor, <code>trouver_potion</code> envanterde dolaşıp ilk iksiri
+buluyor, yoksa None döndürüyor.</p>
+<p class="ekran">[89. satır, attaquer]</p>
+<p><code>attaquer</code> temel saldırı metodu: d20 atıyoruz, saldırı bonusunu ekliyoruz, sonuç hedefin CA'sına eşit ya
+da büyükse 1d4 hasar veriyoruz. Ama bu sadece varsayılan saldırı; Guerrier ve Mage bu metodu kendi kurallarıyla
+<b>eziyor</b>, yani override ediyor. Arkadaşlarım bunu gösterecek.</p>
+<p class="ekran">[104. satır]</p>
+<p><code>capacite_speciale</code> metodunda sadece bir hata fırlatıyoruz: NotImplementedError. Bunun anlamı şu: her
+kahramanın özel yeteneği farklı olduğu için ana sınıfta bunu yazmıyoruz, her alt sınıf kendi özel yeteneğini yazmak
+<b>zorunda</b>. Bu yüzden Personnage'ı soyut bir sınıf gibi düşünebiliriz.</p>
+<p class="ekran">[108. satır, jouer_tour]</p>
+<p>En önemli metot <code>jouer_tour</code>: karakterin bir turda ne yapacağına karar veriyor. Önce canı maksimumun üçte
+birinin altındaysa ve envanterinde iksir varsa iksir içiyor. Değilse hayattaki ilk canavarı hedef seçiyor. Özel yeteneği
+hazırsa onu kullanıyor, değilse normal saldırı yapıyor. Burada güzel bir nokta var: bu metodu sadece bir kere yazdık
+ama içinde çağrılan <code>attaquer</code> ve <code>capacite_speciale</code> karaktere göre değişiyor. Guerrier için
+Guerrier'in saldırısı, Mage için Mage'ın saldırısı çalışıyor. Bu çok biçimliliğin bir örneği.</p>
+<p class="ekran">[124–136. satırlar]</p>
+<p>Son olarak operatör aşırı yükleme yaptım. <code>__add__</code> sayesinde "arthur + epee" yazınca Arthur kılıcı
+kuşanıyor; yani artı işaretine "eşyayı kullan" anlamı verdik. <code>__lt__</code> küçüktür işaretini tanımlıyor ve iki
+savaşçıyı inisiyatife göre karşılaştırıyor; bu, Combat sınıfında sıralama yaparken kullanılıyor.
+<code>__str__</code> da print ile karakteri yazdırınca "Arthur [PV 34/34 | CA 17]" gibi düzgün bir çıktı veriyor.</p>
+<p class="ekran">[Terminalde "Etat" satırlarını göster.]</p>
+<p>Çıktıda her turun sonundaki bu durum satırları <code>__str__</code> sayesinde böyle görünüyor. Benim bölümüm bu
+kadar, şimdi Furkan ilk alt sınıf olan Guerrier'i anlatacak.</p>
+</div>
+<h3>Olası sorular</h3>
+<div class="soru"><b>S: Personnage'dan doğrudan nesne oluşturulabilir mi?</b><br>
+C: Oluşturulabilir ama o karakter özel yeteneğini kullanmaya kalkarsa NotImplementedError verir. Zaten
+<code>peut_utiliser_capacite</code> ana sınıfta False döndüğü için normal oyunda o duruma girmez. Biz hep alt sınıfları
+kullanıyoruz.</div>
+<div class="soru"><b>S: <code>self</code> ne demek?</b><br>
+C: Metodu çağıran nesnenin kendisi. Mesela <code>arthur.soigner(10)</code> dediğimizde metodun içindeki
+<code>self</code> Arthur oluyor.</div>
+<div class="soru"><b>S: <code>__add__</code> neden <code>return self</code> yapıyor?</b><br>
+C: "arthur = arthur + epee" yazabilelim diye. Toplama işleminin bir sonucu olması gerekiyor; sonuç da eşyayı kuşanmış
+karakterin kendisi.</div>
+<div class="soru"><b>S: İksir içme koşulu neden <code>pv_max // 3</code>?</b><br>
+C: Can üçte birin altına düşünce "tehlikede" sayıyoruz. <code>//</code> tam sayı bölmesi; mesela 34 // 3 = 11.</div>
+
+<!-- ================================================================== -->
+<div class="kisi"></div>
+<h2>3. Guerrier — Furkan Gürkan (5 dakika)</h2>
+<div class="meta"><b>Ekranda:</b> 144–172. satırlar. Sırayla: sınıf tanımı ve <code>__init__</code> (144–149) →
+<code>attaquer</code> (151) → <code>peut_utiliser_capacite</code> (162) → <code>capacite_speciale</code> (166).
+Sonra terminalde Tur 4 ve Tur 9.</div>
+<div class="konusma">
+<p>Ben <code>Guerrier</code>, yani savaşçı sınıfını yazdım. Sınıf tanımında parantez içinde <code>Personnage</code>
+yazıyor; bu, Guerrier'in Personnage'dan <b>miras aldığı</b> anlamına geliyor. Yani Ekin'in yazdığı can, zırh,
+envanter, iyileşme gibi her şey Guerrier'de de otomatik olarak var.</p>
+<p class="ekran">[146. satır, __init__]</p>
+<p>Yapıcı metotta <code>super().__init__</code> ile ana sınıfın yapıcısını çağırıyorum ve savaşçının değerlerini
+veriyorum: 34 can, 15 zırh, inisiyatif bonusu 1. Savaşçı çok dayanıklı ama biraz yavaş. Bunun dışında savaşçıya özel iki
+nitelik ekledim: <code>force</code>, yani güç, 3; ve <code>rage</code>, yani öfke, başta 0.</p>
+<p class="ekran">[151. satır, attaquer]</p>
+<p>Burada <code>attaquer</code> metodunu <b>eziyorum</b>, yani overriding yapıyorum. Ana sınıftaki saldırı 1d4
+hasar veriyordu; savaşçı ise kılıçla vuruyor. İsabet için d20'ye hem gücünü hem silah bonusunu ekliyor. İsabet ederse
+1d10 artı güç kadar hasar veriyor. Ayrıca her saldırıda, ıskalasa bile, öfkesi 1 artıyor.</p>
+<p class="ekran">[162 ve 166. satırlar]</p>
+<p><code>peut_utiliser_capacite</code> metodunu da eziyorum: ana sınıfta her zaman False dönüyordu, savaşçıda ise öfke
+3 veya fazlaysa True dönüyor. <code>capacite_speciale</code> ise savaşçının özel yeteneği: "Coup Puissant", yani güçlü
+darbe. Bu darbe zar atmadan kesin isabet ediyor ve normal hasarın iki katını veriyor. Kullandıktan sonra öfke sıfırlanıyor.</p>
+<p>Dikkat ederseniz ben <code>jouer_tour</code> metodunu yazmadım. Ekin'in yazdığı <code>jouer_tour</code> Guerrier'de
+de çalışıyor. Ama o metot içinden <code>self.attaquer</code> çağrıldığında benim yazdığım kılıç saldırısı,
+<code>self.capacite_speciale</code> çağrıldığında da Coup Puissant çalışıyor. Yani kalıtım ve çok biçimlilik
+birlikte çalışıyor: kod bir kere yazıldı, davranış sınıfa göre değişiyor.</p>
+<p class="ekran">[Terminalde Tur 4'ü göster.]</p>
+<p>Çıktıda bunu görebiliriz: Arthur ilk üç turda üç kez saldırdı, öfkesi 3 oldu ve 4. turda Coup Puissant ile ejderhaya
+18 hasar verdi. Öfke sıfırlandı, tekrar doldu ve 9. turda ikinci Coup Puissant ile ejderhayı bitirdi. Savaşı kazandıran
+hamle bu oldu. Şimdi Ali Eren, kahramanların ikinci alt sınıfı Mage'ı anlatacak.</p>
+</div>
+<h3>Olası sorular</h3>
+<div class="soru"><b>S: <code>super()</code> ne işe yarıyor?</b><br>
+C: Ana sınıfa, yani Personnage'a ulaşmamızı sağlıyor. <code>super().__init__(...)</code> ile ortak nitelikleri tekrar
+yazmadan ana sınıfa oluşturtuyoruz.</div>
+<div class="soru"><b>S: Overriding ile overloading arasındaki fark ne?</b><br>
+C: Overriding (üzerine yazma): alt sınıfın, ana sınıftaki aynı isimli metodu yeniden yazması; mesela
+<code>attaquer</code>. Operator overloading (aşırı yükleme): +, &lt; gibi operatörlere kendi sınıfımız için anlam
+vermek; mesela <code>__add__</code>.</div>
+<div class="soru"><b>S: Arthur'un CA'sı neden 15 değil de 17?</b><br>
+C: Hazırlıkta kalkan kuşandı; kalkan <code>Objet</code> sınıfı üzerinden CA'ya 2 ekliyor.</div>
+
+<!-- ================================================================== -->
+<div class="kisi"></div>
+<h2>4. Mage — Ali Eren Yazıcı (5 dakika)</h2>
+<div class="meta"><b>Ekranda:</b> 178–209. satırlar. Sırayla: <code>__init__</code> (180) → <code>attaquer</code> (185) →
+<code>peut_utiliser_capacite</code> (196) → <code>capacite_speciale</code> (200) → <code>__str__</code> (207).
+Sonra terminalde inisiyatif sırası, Tur 1–3.</div>
+<div class="konusma">
+<p>Ben <code>Mage</code>, yani büyücü sınıfını yazdım. Mage de Guerrier gibi <code>Personnage</code>'dan miras alıyor.
+Ama savaşçının tam tersi bir karakter: zayıf ama büyü gücü yüksek.</p>
+<p class="ekran">[180. satır]</p>
+<p><code>super().__init__</code> ile büyücünün değerlerini veriyorum: sadece 22 can ve 12 zırh, yani kolay hasar alıyor.
+Ama inisiyatif bonusu 3; çevik olduğu için genelde önce oynuyor. Büyücüye özel iki nitelik ekledim: <code>mana</code>,
+yani büyü enerjisi, başta 10; ve <code>puissance_magique</code>, yani büyü gücü, 4.</p>
+<p class="ekran">[185. satır, attaquer]</p>
+<p><code>attaquer</code> metodunu eziyorum: büyücünün normal saldırısı asa darbesi, 1d6 hasar veriyor. Ayrıca her normal
+saldırıda 2 mana topluyor; yani büyü yapamadığı turlarda enerjisini yeniliyor.</p>
+<p class="ekran">[196 ve 200. satırlar]</p>
+<p><code>peut_utiliser_capacite</code>: en az 5 mana varsa True. <code>capacite_speciale</code> ise "Boule de Feu",
+yani ateş topu. Ateş topunun farkı zar atmaya gerek olmaması: büyü zırhı deliyor, her zaman isabet ediyor. Hasarı iki
+tane 1d6 artı büyü gücü, yani 6 ile 16 arasında. Her ateş topu 5 mana harcıyor; başta 10 mana olduğu için büyücü
+arka arkaya iki ateş topu atabiliyor.</p>
+<p class="ekran">[207. satır, __str__]</p>
+<p>Bir de <code>__str__</code> metodunu ezdim. Burada <code>super().__str__()</code> ile ana sınıfın yazdırdığı metni
+alıp sonuna mana bilgisini ekliyorum. Böylece Ekin'in kodunu tekrar yazmadan sadece eksik olanı ekledim.</p>
+<p class="ekran">[Terminalde inisiyatif sırasını ve Tur 1–3'ü göster.]</p>
+<p>Çıktıda inisiyatifte 19 attığı için Merlin ilk oynuyor. 1. turda ateş topuyla Gobelin Grincheux'ü tek vuruşta
+öldürüyor, 12 hasar. 2. turda ikinci ateş topu Gobelin Voleur'e gidiyor ve mana sıfırlanıyor, durum satırında
+"mana 0" görüyoruz. 3. turda büyü yapamadığı için asayla vurmaya çalışıyor. Ama aynı turda ejderhanın ateş nefesiyle
+düşüyor. Bu bizim tasarımımızdaki dengeyi gösteriyor: büyücü çok güçlü vuruyor ama az canı ve zayıf zırhı yüzünden
+kırılgan. Şimdi canavar tarafına geçiyoruz, Ahmet Ata Monstre sınıfını anlatacak.</p>
+</div>
+<h3>Olası sorular</h3>
+<div class="soru"><b>S: Merlin'in envanterinde 16 PV'lik iksir vardı, neden içmeden öldü?</b><br>
+C: Karakter iksiri sadece kendi sırası geldiğinde ve canı maksimumun üçte birinin (22 // 3 = 7) altındaysa içiyor.
+3. turun başında Merlin'in canı 10'du, yani içmedi. Sonra aynı turda önce goblinden, sonra ejderhadan hasar alıp
+kendi sırası tekrar gelmeden öldü.</div>
+<div class="soru"><b>S: Ateş topu neden zar atmıyor?</b><br>
+C: Oyun tasarımı tercihi: büyü zırhı deliyor. Bu yüzden ateş topu kesin isabet ediyor ama mana harcıyor; dengeyi mana
+sağlıyor.</div>
+
+<!-- ================================================================== -->
+<div class="kisi"></div>
+<h2>5. Monstre — Ahmet Ata Pişkin (5 dakika)</h2>
+<div class="meta"><b>Ekranda:</b> 216–268. satırlar. Sırayla: <code>__init__</code> (218) → <code>est_vivant</code>,
+<code>subir_degats</code> (228–238) → <code>rugir</code> (240) → <code>attaquer</code> (244) → <code>jouer_tour</code> (254)
+→ <code>__lt__</code>, <code>__str__</code> (262–267). Rapor PDF'indeki sınıf diyagramını da kısaca gösterebilirsin.</div>
+<div class="konusma">
+<p>Ben <code>Monstre</code> sınıfını yazdım. Bu sınıf tüm düşmanların ana sınıfı; Seza'nın <code>Gobelin</code>'i ve
+Bilge Kaan'ın <code>Dragon</code>'u bundan miras alıyor.</p>
+<p>Burada önemli bir tasarım kararımız var: Monstre, Personnage'dan miras <b>almıyor</b>, ayrı bir ana sınıf. Çünkü
+canavarların davranışı farklı: envanterleri yok, iksir içmiyorlar, hedeflerini rastgele seçiyorlar ve savaş başında
+kükrüyorlar. Sınıf diyagramında da iki ayrı aile olarak görünüyor.</p>
+<p class="ekran">[218. satır, __init__]</p>
+<p>Yapıcı metotta nitelikler şunlar: ad, can, maksimum can, zırh, inisiyatif bonusu, saldırı bonusu ve
+<code>de_degats</code>, yani hasar zarının kaç yüzlü olduğu. Kahramanlardan farklı olarak saldırı bonusunu ve hasar
+zarını parametre olarak alıyoruz; böylece her alt sınıf kendi değerlerini verebiliyor. Mesela goblin 6 yüzlü, ejderha
+10 yüzlü zar kullanıyor.</p>
+<p class="ekran">[228–242. satırlar]</p>
+<p><code>est_vivant</code> ve <code>subir_degats</code> kahramanlardakiyle aynı mantıkta çalışıyor; canavar ölünce
+"est vaincu" yazıyor. <code>rugir</code> metodu savaş başında canavarın çıkardığı ses. Ana sınıfta basit bir homurtu;
+alt sınıflar bunu eziyor, her canavar farklı ses çıkarıyor.</p>
+<p class="ekran">[244 ve 254. satırlar]</p>
+<p><code>attaquer</code> temel saldırı: d20 artı saldırı bonusu, isabet ederse canavarın kendi hasar zarı kadar hasar.
+<code>jouer_tour</code> ise canavarın bir turdaki davranışı: hayattaki kahramanların listesini çıkarıyor ve
+<code>random.choice</code> ile içinden rastgele birini seçip saldırıyor.</p>
+<p class="ekran">[262–267. satırlar]</p>
+<p>Son olarak <code>__lt__</code> ve <code>__str__</code> var. Burada kritik nokta şu: Combat sınıfı kahramanları ve
+canavarları aynı listeye koyup sıralıyor. Bunun çalışması için iki ailenin de aynı isimde metotları olması gerekiyor:
+<code>est_vivant</code>, <code>subir_degats</code>, <code>jouer_tour</code>, <code>__lt__</code>. Personnage ile Monstre
+arasında kalıtım yok, ama aynı "arayüzü" paylaşıyorlar. Combat da bu sayede bir nesnenin kahraman mı canavar mı olduğunu
+hiç kontrol etmeden onunla çalışabiliyor. Bu da çok biçimliliğin bir örneği.</p>
+<p class="ekran">[Terminalde savaş başındaki kükreme satırlarını göster.]</p>
+<p>Çıktının başındaki kükremeler <code>rugir</code> metodundan geliyor ve her canavar farklı ses çıkarıyor. Bunun nasıl
+olduğunu Seza Gobelin'de gösterecek.</p>
+</div>
+<h3>Olası sorular</h3>
+<div class="soru"><b>S: Neden tek bir ana sınıf yapıp hem kahramanları hem canavarları ondan türetmediniz?</b><br>
+C: Yapılabilirdi, mesela bir "Combattant" sınıfı. Ama proje planımızda kahramanlar ve canavarlar iki ayrı aile olarak
+tasarlandı. Python'da aynı isimli metotlara sahip olmaları Combat'ın ikisiyle de çalışması için yeterli. İleride
+geliştirmek istersek ortak ana sınıf ekleyebiliriz.</div>
+<div class="soru"><b>S: <code>random.choice</code> ne yapıyor?</b><br>
+C: Bir listeden rastgele bir eleman seçiyor. Burada hayattaki kahramanlardan birini seçiyor.</div>
+
+<!-- ================================================================== -->
+<div class="kisi"></div>
+<h2>6. Gobelin — Seza Faruk Özbay (5 dakika)</h2>
+<div class="meta"><b>Ekranda:</b> 274–298. satırlar. Sırayla: <code>__init__</code> (276) → <code>attaquer</code> (282) →
+<code>rugir</code> (296). Sonra terminalde kükremeler, Tur 2 ve Tur 3.</div>
+<div class="konusma">
+<p>Ben <code>Gobelin</code> sınıfını yazdım. Gobelin, Ahmet Ata'nın yazdığı <code>Monstre</code> sınıfından miras
+alıyor. Oyundaki zayıf ama sinsi düşman.</p>
+<p class="ekran">[276. satır, __init__]</p>
+<p><code>super().__init__</code> ile değerleri veriyorum: 12 can, 12 zırh, inisiyatif bonusu 2 (yani hızlı), saldırı
+bonusu 3 ve 6 yüzlü hasar zarı. Goblin'e özel iki nitelik ekledim: <code>ruse</code>, yani kurnazlık, 3; bu sinsi
+saldırıda eklenen ekstra hasar. İkincisi <code>arme</code>, goblinin silahının adı, yani "dague", hançer; ekrana
+yazdırırken kullanıyorum.</p>
+<p class="ekran">[282. satır, attaquer]</p>
+<p><code>attaquer</code> metodunu eziyorum. Saldırı normal şekilde başlıyor: d20 artı bonus, isabet ederse 1d6 hasar.
+Ama goblinin özelliği şu: hedefin canı maksimumunun yarısının altındaysa hasara kurnazlık puanını, yani 3'ü ekliyor ve
+ekrana "ATTAQUE SOURNOISE", sinsi saldırı yazıyor. Yani goblin zayıflamış hedefi fark edip daha sert vuruyor. Hedef
+hâlâ sağlıklıysa normal hançer saldırısı yapıyor.</p>
+<p class="ekran">[296. satır, rugir]</p>
+<p><code>rugir</code> metodunu da eziyorum: goblin kükremek yerine kıkırdıyor, "Hé hé hé... de l'or !", yani "altın!"
+diyor.</p>
+<p>Ben <code>jouer_tour</code> metodunu yazmadım; goblin Monstre'nin <code>jouer_tour</code> metodunu kullanıyor.
+O metot rastgele bir hedef seçip <code>self.attaquer</code> çağırıyor. Nesne bir goblin olduğu için de benim yazdığım
+sinsi saldırı versiyonu çalışıyor. Yani ana sınıftaki kod, alt sınıfın metodunu çağırıyor. Bu çok biçimlilik.</p>
+<p class="ekran">[Terminalde kükremeleri, Tur 2 ve Tur 3'ü göster.]</p>
+<p>Çıktıda iki goblin de savaş başında kıkırdıyor; aynı sınıftan iki ayrı nesne oluşturduk, isimleri farklı. 2. turda
+Gobelin Voleur Merlin'e normal hançer saldırısı yapıyor. 3. turda Merlin'in canı 22'nin yarısının altına, 10'a düşmüş
+olduğu için bu sefer "ATTAQUE SOURNOISE" yapıyor. Şimdi Ata Can, Objet sınıfını anlatacak.</p>
+</div>
+<h3>Olası sorular</h3>
+<div class="soru"><b>S: Sinsi saldırı koşulunda neden <code>//</code> kullandınız?</b><br>
+C: Tam sayı bölmesi için. 22 // 2 = 11; can 11'in altındaysa sinsi saldırı yapılıyor.</div>
+<div class="soru"><b>S: Goblin'in yazdığınız iki metodu hangileri?</b><br>
+C: <code>attaquer</code> ve <code>rugir</code>; ikisi de Monstre'deki metotların override'ı. <code>__init__</code>'te de
+iki yeni nitelik ekledim: <code>ruse</code> ve <code>arme</code>.</div>
+
+<!-- ================================================================== -->
+<div class="kisi"></div>
+<h2>7. Objet — Ata Can Yılmaz (5 dakika)</h2>
+<div class="meta"><b>Ekranda:</b> 338–374. satırlar. Sırayla: <code>__init__</code> (340) → <code>utiliser</code> (345)
+→ <code>decrire</code> (357) → <code>__add__</code> (365) → <code>__str__</code> (372). Sonra ana programdaki hazırlık
+kısmı (470–483. satırlar), terminalde "PRÉPARATION" bölümü ve Tur 7.</div>
+<div class="konusma">
+<p>Ben <code>Objet</code>, yani eşya sınıfını yazdım. Oyundaki silahlar, zırhlar ve iksirler bu sınıftan nesneler.</p>
+<p class="ekran">[340. satır, __init__]</p>
+<p>Üç niteliği var: <code>nom</code> eşyanın adı; <code>type_objet</code> türü, yani "arme" silah, "armure" zırh ya da
+"potion" iksir; ve <code>valeur</code>, eşyanın etki miktarı. Aynı sınıfla üç farklı eşya türünü temsil ediyoruz.</p>
+<p class="ekran">[345. satır, utiliser]</p>
+<p><code>utiliser</code> metodu eşyayı bir karaktere uyguluyor. Parametre olarak <code>porteur</code> alıyor, yani
+eşyayı kullanan karakter. Silahsa karakterin saldırı bonusunu, zırhsa CA'sını artırıyor. İksirse karakterin
+<code>soigner</code> metodunu çağırıp onu iyileştiriyor. Burada iki sınıf birlikte çalışıyor: Objet, Personnage'ın
+metodunu kullanıyor.</p>
+<p class="ekran">[357. satır, decrire]</p>
+<p><code>decrire</code> eşyanın ne işe yaradığını anlatan bir metin döndürüyor; programın başında kılıcın açıklaması
+böyle yazdırılıyor.</p>
+<p class="ekran">[365. satır, __add__]</p>
+<p>Benim sınıfımda da operatör aşırı yükleme var. <code>__add__</code> sayesinde iki iksiri toplayabiliyoruz:
+"potion1 + potion2" yazınca değerleri toplanmış yeni bir "Grande potion" oluşuyor. Ama sadece iksirler karışabiliyor;
+kılıçla iksiri toplamaya çalışırsak ValueError hatası veriyoruz. İlginç bir nokta: projede artı operatörünün iki farklı
+anlamı var. Ekin'in sınıfında "karakter + eşya" eşyayı kuşanmak demek; benim sınıfımda "iksir + iksir" iksirleri
+birleştirmek demek. Python hangi <code>__add__</code> metodunu çağıracağına soldaki nesneye bakarak karar veriyor.</p>
+<p class="ekran">[Ana programda 470–483. satırları, terminalde PRÉPARATION kısmını göster.]</p>
+<p>Ana programda iki 8'lik iksir toplanıp 16'lık büyük iksir oluyor ve Merlin onu alıyor. Arthur kılıç ve kalkanı
+artı operatörüyle kuşanıyor; CA'sı 15'ten 17'ye çıkıyor. <code>__str__</code> sayesinde eşyalar "Grande potion
+(potion, 16)" şeklinde yazdırılıyor.</p>
+<p class="ekran">[Terminalde Tur 7'yi göster.]</p>
+<p>7. turda Arthur'un canı 10'a düşmüş; bu, 34'ün üçte birinin altında. Bu yüzden envanterindeki iksiri içiyor ve canı
+20'ye çıkıyor. Böylece ejderhaya karşı ayakta kalıp savaşı kazanabiliyor. Şimdi son olarak Bilge Kaan, Dragon ve Combat
+sınıflarını anlatacak.</p>
+</div>
+<h3>Olası sorular</h3>
+<div class="soru"><b>S: <code>epee + potion</code> yazarsak ne olur?</b><br>
+C: <code>__add__</code> içinde türleri kontrol ediyoruz; ikisi de iksir değilse <code>ValueError</code> fırlatılıyor ve
+"On ne peut mélanger que deux potions !" mesajı çıkıyor.</div>
+<div class="soru"><b>S: İksir içildikten sonra envanterde kalıyor mu?</b><br>
+C: Hayır. Personnage'ın <code>__add__</code> metodu eşyayı kullandıktan sonra envanterden siliyor.</div>
+<div class="soru"><b>S: Silah, zırh ve iksir için neden ayrı sınıflar yapmadınız?</b><br>
+C: Basit tutmak için tek sınıf ve bir tür niteliği kullandık. İstenirse Objet'ten türeyen Arme, Armure, Potion alt
+sınıfları yapılabilir; o zaman <code>utiliser</code> metodu her birinde override edilirdi.</div>
+
+<!-- ================================================================== -->
+<div class="kisi"></div>
+<h2>8. Dragon + Combat + Big O + kapanış — Bilge Kaan Yazıcı (~3,5 dakika)</h2>
+<div class="meta"><b>Ekranda:</b> Dragon 305–331 → Combat <code>demarrer</code> (440) → <code>lancer_initiative</code> (389)
+→ <code>trier_par_initiative</code> (398) → <code>jouer_un_tour</code> (425). Big O için rapor PDF'inin 5. sayfası.
+Süre kısa: hızlı ama sakin konuş.</div>
+<div class="konusma">
+<p>Ben son iki sınıfı yazdım: <code>Dragon</code> ve <code>Combat</code>.</p>
+<p class="ekran">[305–331. satırlar]</p>
+<p>Dragon, Monstre'dan miras alan boss canavar: 60 can, 15 zırh, 10 yüzlü hasar zarı. İki özel niteliği var: ateş nefesi
+için bir tur sayacı (<code>compteur_souffle</code>) ve nefesin gücü (<code>degats_souffle</code>). Yeni bir metot
+yazdım: <code>souffle_de_feu</code>. Bu metot tek bir hedefe değil, hayattaki <b>bütün</b> kahramanlara hasar
+veriyor. Ayrıca <code>jouer_tour</code> metodunu ezdim: her turda sayacı artırıyorum, sayaç 3 olunca ateş püskürtüyor;
+diğer turlarda <code>super().jouer_tour()</code> ile ana sınıfın normal saldırısını kullanıyor. Çıktıda 3. ve 6.
+turlarda ateş nefesini görüyoruz; 3. turdaki nefes Merlin'i düşürdü.</p>
+<p class="ekran">[440. satır demarrer, sonra 389 ve 425]</p>
+<p><code>Combat</code> sınıfı her şeyi birleştiriyor. <code>demarrer</code> metodu savaşı başlatıyor: önce her canavar
+için <code>rugir</code> çağırıyor, sonra inisiyatif atıyor, sonra bir takım tamamen yenilene kadar while döngüsüyle
+turları oynatıyor ve sonucu yazıyor. Sonsuz döngüye karşı en fazla 30 tur sınırı da koyduk. En önemli satır
+<code>jouer_un_tour</code> içinde: <code>savasci.jouer_tour(...)</code>. Combat, sıradaki nesnenin Guerrier mi, Mage mi,
+Gobelin mi, Dragon mı olduğunu hiç kontrol etmiyor; sadece bu metodu çağırıyor ve her nesne kendi davranışını yapıyor.
+Projedeki çok biçimliliğin en net örneği bu satır.</p>
+<p class="ekran">[398. satır, trier_par_initiative + rapor 5. sayfa]</p>
+<p>Big O analizi için bu sıralama fonksiyonunu seçtik. Savaşçıları inisiyatife göre büyükten küçüğe kabarcık sıralamasıyla
+diziyor; karşılaştırmadaki küçüktür işareti Ekin ve Ahmet Ata'nın yazdığı <code>__lt__</code> metodunu çağırıyor. İç içe
+iki döngü var. Dış döngü n eksi 1 kez dönüyor, iç döngü her seferinde bir eksik. Toplam karşılaştırma sayısı (n−1) +
+(n−2) + … + 1, yani n çarpı (n−1) bölü 2. En büyük terim n kare olduğu için karmaşıklık <b>O(n²)</b>. Ek bellek olarak
+sadece bir geçici değişken kullandığımız için bellek karmaşıklığı O(1). Bizim demoda n = 5 olduğu için sadece 10
+karşılaştırma yapılıyor. Çok büyük listelerde Python'un <code>sorted</code> fonksiyonu O(n log n) ile daha hızlı olurdu;
+biz algoritmayı adım adım göstermek için kabarcık sıralamasını seçtik.</p>
+<p>Son olarak: bu yapı sayesinde oyunu genişletmek çok kolay. Mesela bir Okçu ya da İskelet eklemek istersek sadece yeni
+bir alt sınıf yazıp <code>attaquer</code> metodunu ezmemiz yeterli; Combat sınıfında tek satır değiştirmemiz gerekmiyor.
+Sunumumuz bu kadar, dinlediğiniz için teşekkür ederiz. Sorularınız varsa cevaplamaya hazırız.</p>
+</div>
+<h3>Olası sorular</h3>
+<div class="soru"><b>S: <code>jouer_un_tour</code> fonksiyonunun karmaşıklığı nedir?</b><br>
+C: n savaşçı için döngü n kez dönüyor ve her adımda <code>est_termine</code> çağrılıyor. O da takımlardaki herkese
+bakıyor, yani O(n). Toplam O(n²). (Hocanın sorabileceği güzel bir ek soru.)</div>
+<div class="soru"><b>S: Kabarcık sıralamasında en iyi durum nedir?</b><br>
+C: Bizim versiyonumuzda liste zaten sıralı olsa bile döngüler sonuna kadar dönüyor, yani en iyi durum da O(n²).
+"Hiç yer değiştirme olmadıysa dur" kontrolü eklense en iyi durum O(n) olurdu.</div>
+<div class="soru"><b>S: Program her çalıştığında neden farklı sonuç veriyor?</b><br>
+C: Zarlar <code>random</code> modülüyle atılıyor. <code>random.seed(82)</code> satırını açarsak rastgele sayılar her
+seferinde aynı sırayla gelir ve savaş tekrar edilebilir olur; sunumda bunu kullandık.</div>
+<div class="soru"><b>S: Kahramanlar ne sıklıkla kazanıyor?</b><br>
+C: 1000 savaşlık bir denemede yaklaşık %80. Dengeyi ejderhanın canı ve ateş nefesinin gücüyle ayarladık.</div>
+
+<!-- ================================================================== -->
+<h2>9. Herkesin bilmesi gereken genel sorular</h2>
+<div class="soru"><b>S: Projede 4 OOP özelliği nerede?</b><br>
+C: <b>Kalıtım:</b> Guerrier ve Mage → Personnage; Gobelin ve Dragon → Monstre.
+<b>Üzerine yazma:</b> <code>attaquer</code>, <code>capacite_speciale</code>, <code>peut_utiliser_capacite</code>,
+<code>rugir</code>, <code>jouer_tour</code>, <code>__str__</code>.
+<b>Operatör aşırı yükleme:</b> <code>__add__</code> (karakter + eşya, iksir + iksir), <code>__lt__</code>
+(sıralama), <code>__str__</code> (print).
+<b>Çok biçimlilik:</b> Combat'taki <code>savasci.jouer_tour(...)</code> ve <code>m.rugir()</code> çağrıları.</div>
+<div class="soru"><b>S: Kaç sınıf var, neden 7 değil 8?</b><br>
+C: 8 sınıf var, 7 kişiyiz. Yönerge her öğrenci için en az bir sınıf istiyor; Bilge Kaan Dragon ve Combat olmak üzere
+iki sınıf yazdı.</div>
+<div class="soru"><b>S: Sınıf diyagramındaki boş elmas ne demek?</b><br>
+C: Aggregation (içerme): Combat kahraman ve canavar listelerini tutuyor, Personnage da envanterinde Objet'leri tutuyor.
+Ama bu nesneler Combat'tan ya da karakterden bağımsız olarak da var olabiliyor; o yüzden içi boş elmas. Boş üçgenli
+oklar kalıtımı gösteriyor.</div>
+<div class="soru"><b>S: Yeni bir karakter, mesela Okçu (Archer) nasıl eklenir?</b><br>
+C: <code>class Archer(Personnage)</code> yazıp <code>__init__</code>'te <code>super().__init__</code> ile değerleri
+veririz, ardından <code>attaquer</code>, <code>peut_utiliser_capacite</code> ve <code>capacite_speciale</code> metotlarını
+yazarız. Sonra ana programda kahraman listesine ekleriz; Combat'ta hiçbir şey değişmez.</div>
+<div class="soru"><b>S: <code>if __name__ == "__main__":</code> ne işe yarıyor?</b><br>
+C: Altındaki kod sadece dosya doğrudan çalıştırıldığında çalışır. Dosya başka bir yerden import edilirse savaş kendiliğinden
+başlamaz, sadece sınıflar kullanılabilir.</div>
+
+</body>
+</html>

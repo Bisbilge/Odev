@@ -12,6 +12,9 @@
 - `diagramme_de_classes.png` – Sınıf diyagramı (raporun 6. sayfası)
 - `big_o_et_notes_FR.md` – Big O analizi (raporun 5. sayfasında da var)
 - `rapport/rapport.html` – Raporun düzenlenebilir kaynağı
+- `sunum/Sunum_Calisma_Dosyasi.pdf` – Sunum çalışma dosyası: sıra, süreler, her kişinin Türkçe konuşma metni ve olası sorular (kaynağı: `sunum/sunum_calisma.html`)
+
+Sunumda aynı savaşı göstermek için `combat_rpg.py` içindeki `# random.seed(82)` satırının başındaki `#` işaretini silin.
 
 ## Sınıf dağılımı
 | Sınıf | Yazan |
