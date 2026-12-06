@@ -45,11 +45,11 @@
   <div class="sous">Projet final – Groupe 1</div>
   <table>
     <tr><th>Membre du groupe</th><th>Numéro</th><th>Classe(s) réalisée(s)</th></tr>
-    <tr><td>Prénom NOM 1</td><td>.........</td><td>Personnage</td></tr>
-    <tr><td>Prénom NOM 2</td><td>.........</td><td>Guerrier</td></tr>
-    <tr><td>Prénom NOM 3</td><td>.........</td><td>Mage</td></tr>
+    <tr><td>Ekin DÖLCEK</td><td>.........</td><td>Personnage</td></tr>
+    <tr><td>Furkan GÜRKAN</td><td>.........</td><td>Guerrier</td></tr>
+    <tr><td>Ali Eren YAZICI</td><td>.........</td><td>Mage</td></tr>
     <tr><td>Prénom NOM 4</td><td>.........</td><td>Monstre</td></tr>
-    <tr><td>Prénom NOM 5</td><td>.........</td><td>Gobelin, Dragon</td></tr>
+    <tr><td>Bilge Kaan YAZICI</td><td>.........</td><td>Gobelin, Dragon</td></tr>
     <tr><td>Prénom NOM 6</td><td>.........</td><td>Objet</td></tr>
     <tr><td>Prénom NOM 7</td><td>.........</td><td>Combat</td></tr>
   </table>
@@ -112,7 +112,7 @@
   <p>Le système comporte 8 classes, soit au moins une par membre du groupe. Chaque classe possède
   au moins deux attributs et au moins deux méthodes en plus des méthodes spéciales.</p>
 
-  <h3>3.1 Personnage <span class="auteur">— réalisée par Prénom NOM 1</span></h3>
+  <h3>3.1 Personnage <span class="auteur">— réalisée par Ekin DÖLCEK</span></h3>
   <p>Classe mère <b>abstraite</b> des héros. Elle définit les attributs communs : <code>nom</code>,
   <code>pv</code>, <code>pv_max</code>, <code>ca</code>, <code>bonus_initiative</code>,
   <code>bonus_attaque</code>, <code>inventaire</code> (liste d'objets) et <code>initiative</code>.
@@ -124,7 +124,7 @@
   (<code>heros + objet</code>), <code>__lt__</code> (comparaison d'initiative) et
   <code>__str__</code>.</p>
 
-  <h3>3.2 Guerrier <span class="auteur">— réalisée par Prénom NOM 2</span></h3>
+  <h3>3.2 Guerrier <span class="auteur">— réalisée par Furkan GÜRKAN</span></h3>
   <p>Hérite de <code>Personnage</code> : 34 PV, CA 15. Attributs propres : <code>force</code> et
   <code>rage</code>. Il redéfinit <code>attaquer()</code> (coup d'épée : d20 + force pour toucher,
   1d10 + force de dégâts), et sa rage augmente de 1 à chaque attaque. Quand la rage atteint 3,
@@ -132,7 +132,7 @@
   <code>capacite_speciale()</code> déclenche un <b>Coup Puissant</b> qui touche toujours et inflige
   des dégâts doublés.</p>
 
-  <h3>3.3 Mage <span class="auteur">— réalisée par Prénom NOM 3</span></h3>
+  <h3>3.3 Mage <span class="auteur">— réalisée par Ali Eren YAZICI</span></h3>
   <p>Hérite de <code>Personnage</code> : 22 PV, CA 12, mais rapide (+3 en initiative). Attributs
   propres : <code>mana</code> et <code>puissance_magique</code>. Son <code>attaquer()</code> est un
   coup de bâton (1d6) qui lui rend 2 points de mana. Avec au moins 5 points de mana, il lance une
@@ -148,7 +148,7 @@
   <code>jouer_tour()</code>, qui choisit un héros vivant au hasard avec <code>random.choice</code>.
   Elle redéfinit aussi <code>__lt__</code> et <code>__str__</code>.</p>
 
-  <h3>3.5 Gobelin et Dragon <span class="auteur">— réalisées par Prénom NOM 5</span></h3>
+  <h3>3.5 Gobelin et Dragon <span class="auteur">— réalisées par Bilge Kaan YAZICI</span></h3>
   <p><b>Gobelin</b> (12 PV, rapide) hérite de <code>Monstre</code> et ajoute <code>ruse</code> et
   <code>arme</code>. Son <code>attaquer()</code> redéfini fait une <b>attaque sournoise</b>
   (+3 dégâts) si la cible a moins de la moitié de ses PV. Sa méthode <code>rugir()</code> est

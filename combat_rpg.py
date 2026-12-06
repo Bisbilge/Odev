@@ -10,11 +10,11 @@
 #     Aynı savaşı tekrar görmek için en alttaki random.seed(...) satırını açın.
 # ---------------------------------------------------------------------
 #  SINIF DAĞILIMI (kim hangi sınıfı yazdı):
-#     Kişi 1 : ................  ->  Personnage   (oyuncu ana sınıfı)
-#     Kişi 2 : ................  ->  Guerrier     (Personnage'dan miras)
-#     Kişi 3 : ................  ->  Mage         (Personnage'dan miras)
+#     Kişi 1 : Ekin Dölcek      ->  Personnage   (oyuncu ana sınıfı)
+#     Kişi 2 : Furkan Gürkan    ->  Guerrier     (Personnage'dan miras)
+#     Kişi 3 : Ali Eren Yazıcı  ->  Mage         (Personnage'dan miras)
 #     Kişi 4 : ................  ->  Monstre      (düşman ana sınıfı)
-#     Kişi 5 : ................  ->  Gobelin ve Dragon (Monstre'dan miras)
+#     Kişi 5 : Bilge Kaan Yazıcı ->  Gobelin ve Dragon (Monstre'dan miras)
 #     Kişi 6 : ................  ->  Objet        (silah / zırh / iksir)
 #     Kişi 7 : ................  ->  Combat       (+ lancer_de fonksiyonu)
 # ---------------------------------------------------------------------
@@ -47,7 +47,7 @@ def lancer_de(faces):
 
 
 # =====================================================================
-#  SINIF 1 : Personnage (Oyuncu karakteri ana sınıfı)  —  Yazan: Kişi 1
+#  SINIF 1 : Personnage (Oyuncu karakteri ana sınıfı)  —  Yazan: Kişi 1 (Ekin Dölcek)
 #  Tüm oyuncu karakterlerinin ortak nitelik ve metotlarını tanımlar.
 #  Guerrier ve Mage bu sınıftan miras alır.
 # =====================================================================
@@ -203,7 +203,7 @@ class Personnage:
 
 
 # =====================================================================
-#  SINIF 2 : Guerrier (Savaşçı)  —  Yazan: Kişi 2
+#  SINIF 2 : Guerrier (Savaşçı)  —  Yazan: Kişi 2 (Furkan Gürkan)
 #  Personnage'dan miras alır. Güçlü yakın dövüşçü; her saldırıda
 #  öfke (rage) biriktirir, öfke dolunca "Coup Puissant" yapar.
 # =====================================================================
@@ -257,7 +257,7 @@ class Guerrier(Personnage):
 
 
 # =====================================================================
-#  SINIF 3 : Mage (Büyücü)  —  Yazan: Kişi 3
+#  SINIF 3 : Mage (Büyücü)  —  Yazan: Kişi 3 (Ali Eren Yazıcı)
 #  Personnage'dan miras alır. Zayıf ama büyü gücü yüksek;
 #  mana harcayarak "Boule de Feu" (ateş topu) atar.
 # =====================================================================
@@ -407,7 +407,7 @@ class Monstre:
 
 
 # =====================================================================
-#  SINIF 5a : Gobelin  —  Yazan: Kişi 5
+#  SINIF 5a : Gobelin  —  Yazan: Kişi 5 (Bilge Kaan Yazıcı)
 #  Monstre'dan miras alır. Zayıf ama sinsi: hedefin canı azsa
 #  "attaque sournoise" (sinsi saldırı) ile ekstra hasar verir.
 # =====================================================================
@@ -456,7 +456,7 @@ class Gobelin(Monstre):
 
 
 # =====================================================================
-#  SINIF 5b : Dragon  —  Yazan: Kişi 5
+#  SINIF 5b : Dragon  —  Yazan: Kişi 5 (Bilge Kaan Yazıcı)
 #  Monstre'dan miras alır. Çok güçlü; her 3 turda bir
 #  "souffle de feu" (ateş nefesi) ile TÜM kahramanlara vurur.
 # =====================================================================
