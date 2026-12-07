@@ -1,0 +1,136 @@
+=========== PRÉPARATION ===========
+   Épée longue : arme, +2 au jet d'attaque
+   Arthur s'équipe de Épée longue (+2 attaque)
+   Arthur s'équipe de Bouclier (+2 CA)
+   Merlin ramasse : Grande potion (potion, 16)
+   Arthur ramasse : Potion de soin (potion, 10)
+=========== LE COMBAT COMMENCE ===========
+   Gobelin Grincheux ricane : 'Hé hé hé... de l'or !'
+   Gobelin Voleur ricane : 'Hé hé hé... de l'or !'
+   Dragon Rouge rugit : 'ROOOAAARRR ! Qui ose entrer dans ma grotte ?'
+
+=== Jets d'initiative ===
+   Arthur : 6
+   Merlin : 19
+   Gobelin Grincheux : 19
+   Gobelin Voleur : 12
+   Dragon Rouge : 6
+   Ordre de jeu : Merlin, Gobelin Grincheux, Gobelin Voleur, Arthur, Dragon Rouge
+
+------------- TOUR 1 -------------
+   *** Merlin lance une BOULE DE FEU sur Gobelin Grincheux !
+      -> Gobelin Grincheux perd 12 PV (0/12)
+      xx Gobelin Grincheux est vaincu !
+   Gobelin Voleur rate sa dague (jet 9)
+   Arthur manque son coup d'épée (jet 7)
+   Dragon Rouge attaque Merlin (jet 21 vs CA 12)
+      -> Merlin perd 10 PV (12/22)
+   Etat :
+     Arthur [PV 34/34 | CA 17]
+     Merlin [PV 12/22 | CA 12] mana 5
+     Gobelin Grincheux [PV 0/12 | CA 12]
+     Gobelin Voleur [PV 12/12 | CA 12]
+     Dragon Rouge [PV 60/60 | CA 15]
+
+------------- TOUR 2 -------------
+   *** Merlin lance une BOULE DE FEU sur Gobelin Voleur !
+      -> Gobelin Voleur perd 7 PV (5/12)
+   Gobelin Voleur plante sa dague dans Merlin (jet 21)
+      -> Merlin perd 2 PV (10/22)
+   Arthur manque son coup d'épée (jet 9)
+   Dragon Rouge rate Merlin (jet 8 vs CA 12)
+   Etat :
+     Arthur [PV 34/34 | CA 17]
+     Merlin [PV 10/22 | CA 12] mana 0
+     Gobelin Grincheux [PV 0/12 | CA 12]
+     Gobelin Voleur [PV 5/12 | CA 12]
+     Dragon Rouge [PV 60/60 | CA 15]
+
+------------- TOUR 3 -------------
+   Merlin rate son coup de bâton (jet 11)
+   Gobelin Voleur fait une ATTAQUE SOURNOISE sur Merlin !
+      -> Merlin perd 4 PV (6/22)
+   Arthur donne un coup d'épée à Gobelin Voleur (jet 21)
+      -> Gobelin Voleur perd 6 PV (0/12)
+      xx Gobelin Voleur est vaincu !
+   *** Dragon Rouge crache un SOUFFLE DE FEU !
+      -> Arthur perd 6 PV (28/34)
+      -> Merlin perd 7 PV (0/22)
+      xx Merlin tombe au combat !
+   Etat :
+     Arthur [PV 28/34 | CA 17]
+     Merlin [PV 0/22 | CA 12] mana 2
+     Gobelin Grincheux [PV 0/12 | CA 12]
+     Gobelin Voleur [PV 0/12 | CA 12]
+     Dragon Rouge [PV 60/60 | CA 15]
+
+------------- TOUR 4 -------------
+   *** Arthur utilise COUP PUISSANT sur Dragon Rouge !
+      -> Dragon Rouge perd 18 PV (42/60)
+   Dragon Rouge rate Arthur (jet 6 vs CA 17)
+   Etat :
+     Arthur [PV 28/34 | CA 17]
+     Merlin [PV 0/22 | CA 12] mana 2
+     Gobelin Grincheux [PV 0/12 | CA 12]
+     Gobelin Voleur [PV 0/12 | CA 12]
+     Dragon Rouge [PV 42/60 | CA 15]
+
+------------- TOUR 5 -------------
+   Arthur donne un coup d'épée à Dragon Rouge (jet 23)
+      -> Dragon Rouge perd 9 PV (33/60)
+   Dragon Rouge attaque Arthur (jet 19 vs CA 17)
+      -> Arthur perd 7 PV (21/34)
+   Etat :
+     Arthur [PV 21/34 | CA 17]
+     Merlin [PV 0/22 | CA 12] mana 2
+     Gobelin Grincheux [PV 0/12 | CA 12]
+     Gobelin Voleur [PV 0/12 | CA 12]
+     Dragon Rouge [PV 33/60 | CA 15]
+
+------------- TOUR 6 -------------
+   Arthur donne un coup d'épée à Dragon Rouge (jet 15)
+      -> Dragon Rouge perd 10 PV (23/60)
+   *** Dragon Rouge crache un SOUFFLE DE FEU !
+      -> Arthur perd 11 PV (10/34)
+   Etat :
+     Arthur [PV 10/34 | CA 17]
+     Merlin [PV 0/22 | CA 12] mana 2
+     Gobelin Grincheux [PV 0/12 | CA 12]
+     Gobelin Voleur [PV 0/12 | CA 12]
+     Dragon Rouge [PV 23/60 | CA 15]
+
+------------- TOUR 7 -------------
+   Arthur boit Potion de soin
+      ++ Arthur récupère des PV (20/34)
+   Dragon Rouge rate Arthur (jet 6 vs CA 17)
+   Etat :
+     Arthur [PV 20/34 | CA 17]
+     Merlin [PV 0/22 | CA 12] mana 2
+     Gobelin Grincheux [PV 0/12 | CA 12]
+     Gobelin Voleur [PV 0/12 | CA 12]
+     Dragon Rouge [PV 23/60 | CA 15]
+
+------------- TOUR 8 -------------
+   Arthur donne un coup d'épée à Dragon Rouge (jet 17)
+      -> Dragon Rouge perd 8 PV (15/60)
+   Dragon Rouge rate Arthur (jet 13 vs CA 17)
+   Etat :
+     Arthur [PV 20/34 | CA 17]
+     Merlin [PV 0/22 | CA 12] mana 2
+     Gobelin Grincheux [PV 0/12 | CA 12]
+     Gobelin Voleur [PV 0/12 | CA 12]
+     Dragon Rouge [PV 15/60 | CA 15]
+
+------------- TOUR 9 -------------
+   *** Arthur utilise COUP PUISSANT sur Dragon Rouge !
+      -> Dragon Rouge perd 16 PV (0/60)
+      xx Dragon Rouge est vaincu !
+   Etat :
+     Arthur [PV 20/34 | CA 17]
+     Merlin [PV 0/22 | CA 12] mana 2
+     Gobelin Grincheux [PV 0/12 | CA 12]
+     Gobelin Voleur [PV 0/12 | CA 12]
+     Dragon Rouge [PV 0/60 | CA 15]
+
+=========== FIN DU COMBAT ===========
+VICTOIRE des héros en 9 tours !
